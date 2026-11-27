@@ -1,0 +1,102 @@
+﻿@page
+@model Checkpoint_19_Database.Pages.TestPageModel
+
+<h2>Tutorial Part 1: Where tf do I start?!?!</h2>
+<p>Good question Basel. You may be asking yourself: Ya abdulrahman, how are we gonna make a WEBSITE in a few days???</p>
+<p>Believe it or not, the process is actually pretty simple. Let's start with the basics</p>
+
+<hr />
+
+<h4>1: Open the project in Visual Studio</h4>
+<p>I didn't even make you guys use Visual Studio Code you should be thanking me rn</p>
+<p>When you open the project, you will see these mysterious folders. You might ask yourself: "Fen el .cpp wel .h?!"</p>
+<p>mafeesh el kalam da sit down</p>
+
+<figure>
+	<img src="~/images/solutionexplorer.png" class="img-fluid rounded border shadow-sm" />
+	<figcaption>Solution Explorer (what you will see)</figcaption>
+</figure>
+
+<p>Most of these things are Useless!! We're mostly concerned with the Pages folder and its contents.</p>
+
+<figure>
+	<img src="~/images/pagesfolder.png" class="img-fluid rounded border shadow-sm" />
+	<figcaption>The pages folder</figcaption>
+</figure>
+
+<p>Each one of these .cshtml files is a webpage, and each one of them has a .cshtml.cs file inside of them.</p>
+<p>Still, ya3ny eh el kalam da? Simple, the .cshtml page is what you will SEE when you open the webpage.</p>
+<p>Akeed ento 3arfeen el HTML and CSS. e7na we wont really use CSS much, it's mostly HTML and C#. The .cshtml is the HTML of the project</p>
+
+<figure>
+	<img src="~/images/htmlexample.png" class="img-fluid rounded border shadow-sm" />
+	<figcaption>This is the exact page you're reading rn</figcaption>
+</figure>
+
+<h4>2: Basics</h4>
+
+<p>I'm not gonna teach you HTML basics, 3ashan you can probably just basmag a lot of the syntax using AI</p>
+<p>Bas the most important things are as follows:</p>
+
+<h5>&lt;hnum&gt;</h5>
+<p>This is a header like in google docs. The number goes from 1-6, where 1 is the biggest and 6 is the smallest</p>
+
+<h5>&lt;p&gt;</h5>
+<p>This just defines a paragraph. You usually wrap this around any plaintext you wanna write</p>
+
+<p>elsara7a i used gemini to add some more useful HTML things so here you go</p>
+
+<h5>&lt;div&gt;</h5>
+<p>An invisible box used to group things together. Not useful on its own, bas when we add Bootstrap later, we put styles on the div to make cards, banners, and columns.</p>
+
+<h5>&lt;a asp-page="/..."&gt;</h5>
+<p>A clickable link to move to another page in our website. Notice we use <b>asp-page</b> instead of href, and we write the path starting from the Pages folder (without .cshtml). Example: <code>&lt;a asp-page="/CSharpStuffs"&gt;Go to Part 2&lt;/a&gt;</code></p>
+
+<h5>&lt;select&gt; and &lt;option&gt;</h5>
+<p>Creates a dropdown menu! Very useful for picking roles, cell blocks, or request types without letting the user type random garbage.</p>
+
+<h5>&lt;table&gt;, &lt;tr&gt;, &lt;th&gt;, and &lt;td&gt;</h5>
+<p>Since this is a database project, we will display almost everything in tables:</p>
+<ul>
+	<li><b>&lt;table&gt;</b> wraps the whole table</li>
+	<li><b>&lt;tr&gt;</b> = Table Row (one horizontal line)</li>
+	<li><b>&lt;th&gt;</b> = Table Header (bold column title at the top)</li>
+	<li><b>&lt;td&gt;</b> = Table Data (one normal cell)</li>
+</ul>
+
+<p>Next let's talk about C#. This is gonna be the real code of the page. The "click and this happens" manager.</p>
+
+<figure>
+	<img src="~/images/csharpexample.png" class="img-fluid rounded border shadow-sm" />
+	<figcaption>Empty C# file</figcaption>
+</figure>
+
+<p>Ana msh ha3alemkom C# ba2a. But there are some things to talk about that are native to Razor Pages and stuff</p>
+<p>We'll talk about those in the next page</p>
+
+<h5>Make a page!</h5>
+
+<p>This is so simple even a baby can do it. Just right click the Pages folder and click Add Razor Page</p>
+
+<figure>
+	<img src="~/images/addpage.png" class="img-fluid rounded border shadow-sm" />
+	<figcaption>It doesn't get easier than this</figcaption>
+</figure>
+
+<p>Adjust the name and click continue until the page exists. You'll see a new .cshtml was added with a .cshtml.cs inside of it</p>
+
+<figure>
+	<img src="~/images/addpagestep1.png" class="img-fluid rounded border shadow-sm" />
+	<figcaption>Step 1</figcaption>
+</figure>
+
+<figure>
+	<img src="~/images/addpagestep2.png" class="img-fluid rounded border shadow-sm" />
+	<figcaption>Step 2</figcaption>
+</figure>
+
+<p>You can write HTML 5alas so let's get into some Razor Pages C#</p>
+
+<form method="post">
+	<button class="btn btn-primary mt-2">Click me if you wanna get full marks in the project</button>
+</form>

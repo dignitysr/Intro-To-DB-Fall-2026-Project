@@ -1,0 +1,161 @@
+﻿@page
+@model Checkpoint_19_Database.Pages.CSharpStuffsModel
+@{
+}
+
+<h2>Tutorial Part 2: How make functional Website?!?!</h2>
+<p>Good question boda. Let's talk about some website functions</p>
+
+<h4>1: What is OnGet and OnPost??</h4>
+<p>In websites we have a few different types of requests/queries. There are two really important ones though</p>
+
+<h5>GET Requests</h5>
+<p>Men esmo kda, GET requests... get information. Raheeb i know. These are used to fetch data from anywhere, and we will use them here too.</p>
+<p>OnGet() in the .cs file will run every time a GET request is made. FYI, a GET request is made the very moment you open a website, 3ashan, yk, getting the website data</p>
+<p>bas ba3d kda when we start doing SQL queries, we might need to use these. Not too useful in the skeleton design phase for now.</p>
+
+<h5>POST Requests</h5>
+<p>you can probably guess what this one does. it Posts information. Wow.</p>
+<p>We will be using these a lot, 3ashan these are the main ways to add user interaction.</p>
+<p>For example: pressing a Log In button would make a POST request to an API (which is our DB here). It's also how we're gonna handle redirecting to other pages on the site.</p>
+<p>Whenever a POST request is made, OnPost() will run in the .cs file.</p>
+
+<h4>2: How do I make a POST request??</h4>
+<p>ya3am easy. It's some HTML.</p>
+
+<figure>
+	<img src="~/images/postrequest.png" class="img-fluid rounded border shadow-sm" />
+	<figcaption>This is the button you saw on the previous page</figcaption>
+</figure>
+
+<p>Hena we have a tag called Form, with a method to tell HTML that anything done inside of it will be used to POST</p>
+<p>We also have a basic button with some styling. All this does is that, when you press the button, a basic POST request is made.</p>
+
+<h4>3: Mashy, bas what now? How do I redirect?</h4>
+<p>ya3am easy. It's some C#.</p>
+
+<figure>
+	<img src="~/images/redirect.png" class="img-fluid rounded border shadow-sm" />
+</figure>
+
+<p>Here we changed the void to an IActionResult, then we just returned a RedirectToPage call with the path as a parameter</p>
+<p>(the path should assume we are starting from inside the Pages folder)</p>
+<p>How do I know exactly what function I should call? ya3am google.</p>
+
+<h4>4: 7elw, but how do i pass data from HTML to C# like login?</h4>
+<p>ned5ol fel interesting. there are ways to access your C# from HTML and vice versa. ta3alo nshoof</p>
+
+<h5>Example 1: Passing login data from HTML to C#</h5>
+<p>as we now know, if we wanna make a POST request, we need to wrap our HTML with a form tag with method="post".</p>
+<p>Let's make another form and inside of it, we'll add a label to ask for login info, as well as some textboxes for username and password</p>
+
+<figure>
+	<img src="~/images/loginexampel1.png" class="img-fluid rounded border shadow-sm" />
+</figure>
+
+<p>As it stands, there is no way for this form to communicate with our C#. it just kinda exists</p>
+<p>To change that, we need to tell each object what C# variable it should send its data to.</p>
+<p>First, let's make the variables themselves.</p>
+
+<figure>
+	<img src="~/images/loginvariables.png" class="img-fluid rounded border shadow-sm" />
+</figure>
+
+<p>There's some new things here, so let's talk about them quickly</p>
+<p>[BindProperty] tells C# that this variable will be connected to something else in the HTML when a form is submitted</p>
+<p>{ get; set; } just automatically makes getters and setters for you. you dont call them like functions though, just access the variables like normal. These are necessary</p>
+
+<p>Now that we're done with the C# side, let's check out the HTML side. we need to tell HTML that object X is connected to variable X.</p>
+<p>We do this using a parameter called 'asp-for="variableName"'. Once the POST request is made, the text within that object will be sent to that variable </p>
+
+<figure>
+	<img src="~/images/loginexample2.png" class="img-fluid rounded border shadow-sm" />
+</figure>
+
+<p>Now, when you press the button, it will call OnPost() in the C#, and it will also update username and password! waow!</p>
+
+<h5>Example 2: Passing login status from C# to HTML</h5>
+<p>Now we sent C# our login data, let's run the actual logic in C# then tell HTML if the login was successful or not.</p>
+<p>Ana msh lazem a2olokom how to write the logic. For now, let's say that the correct username is admin and the correct password is also admin</p>
+
+<figure>
+	<img src="~/images/finallogin.png" class="img-fluid rounded border shadow-sm" />
+	<figcaption>Final form HTML code for our login example</figcaption>
+</figure>
+
+<figure>
+	<img src="~/images/csharplogincode.png" class="img-fluid rounded border shadow-sm" />
+	<figcaption>Code for the check.</figcaption>
+</figure>
+
+<p>Now, to access the statusString from HTML, and to access *any* variable from HTML, we can just add a &commat; before the variable, then write Model.variableName</p>
+
+<figure>
+	<img src="~/images/accessexample.png" class="img-fluid rounded border shadow-sm" />
+</figure>
+
+<p>Ok cool we can access it, now how do we show the string? You can just, write that in a paragraph or something lol.</p>
+
+<figure>
+	<img src="~/images/statusstring.png" class="img-fluid rounded border shadow-sm" />
+</figure>
+
+<p>And we're done! Once you try posting, it will change statusString and the change will be reflected here! the HTML code is reran whenever a request is made, so it will update.</p>
+<p>You can test it right here:</p>
+
+<form method="post">
+	<label>Input username and Password</label>
+	<input type="text" asp-for="username" placeholder="Username" />
+	<input type="password" minlength="4" asp-for="password" placeholder="Password" />
+	<button class="btn btn-primary mt-2">Log In</button>
+</form>
+<p>@Model.statusString</p>
+
+<h4>5: No way that's it. That's not enough!</h4>
+<p>that's true. before we leave, I will add some things that are probably useful. For the rest, you should hopefully be able to basmag using AI.</p>
+
+<h5>1: Checks using HTML</h5>
+<p>If you want to run a check on a variable in C# through html, you can write an entire if block in HTML using C# by using the same &commat; prefix.</p>
+
+<figure>
+	<img src="~/images/htmlif.png" class="img-fluid rounded border shadow-sm" />
+</figure>
+
+<h5>2: Foreach using HTML</h5>
+<p>Same as the if check, you can run a foreach loop on a list using the &commat; prefix.</p>
+
+<figure>
+	<img src="~/images/htmlforeach.png" class="img-fluid rounded border shadow-sm" />
+</figure>
+
+<p>i also used gemini to add more advice here here you go</p>
+
+<h5>3: Multiple Buttons on One Page (asp-page-handler)</h5>
+<p>What if Staff wants an <b>Approve</b> button and a <b>Deny</b> button on the same page? If both just trigger <code>OnPost()</code>, C# won't know which button you clicked.</p>
+<p>Solution: add <code>asp-page-handler="Approve"</code> to the button in HTML, and name your C# function <code>OnPostApprove()</code>! Same thing for Deny -> <code>OnPostDeny()</code>.</p>
+
+<pre class="bg-light p-3 border rounded"><code>&lt;form method="post"&gt;
+    &lt;button asp-page-handler="Approve" class="btn btn-success"&gt;Approve&lt;/button&gt;
+    &lt;button asp-page-handler="Deny" class="btn btn-danger"&gt;Deny&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+<h5>4: Using Classes inside a Table</h5>
+<p><code>List&lt;string&gt;</code> only holds one piece of text. For things like Inmates (who have an ID, Name, and Cell), just make a normal C# class with public variables, make a <code>List&lt;Inmate&gt;</code>, and loop through it to build table rows:</p>
+
+<pre class="bg-light p-3 border rounded"><code>&lt;table class="table table-bordered"&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Cell&lt;/th&gt;
+    &lt;/tr&gt;
+    @@foreach (Inmate person in Model.Inmates)
+    {
+        &lt;tr&gt;
+            &lt;td&gt;@@person.Name&lt;/td&gt;
+            &lt;td&gt;@@person.Cell&lt;/td&gt;
+        &lt;/tr&gt;
+    }
+&lt;/table&gt;</code></pre>
+
+<h4>6: but abdo, my crap looks UGLY!!! How do i make it look nice! this tutorial also looks like crap</h4>
+<p>Hurtful but true, this is because i didnt use Bootstrap. mn el a5er kda bootstrap gives you a lot of premade CSS stuff that you can use to make the page look nice</p>
+<p>I was too lazy to see just how much Bootstrap can do, but to make stuff nice, you can just keep adding attributes to any tag. Bardo ask AI for help with it.</p>

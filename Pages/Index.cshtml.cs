@@ -5,9 +5,9 @@ namespace Checkpoint_19_Database.Pages
 {
     public class IndexModel : PageModel
     {
-        public void OnGet()
+        public IActionResult OnPost()
         {
-
+            return RedirectToPage("/TestPage");
         }
     }
 }

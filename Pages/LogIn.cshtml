@@ -1,0 +1,29 @@
+﻿@page
+@model Checkpoint_19_Database.Pages.LogInModel
+@{
+}
+
+<form method="post" class="border rounded p-4 mx-auto mt-5 shadow-sm">
+	<h4 class="text-center mb-4">Log In</h4>
+
+	<div class="mb-3">
+		<label class="form-label">Username</label>
+		<input type="text" class="form-control" asp-for="username" placeholder="Username" />
+	</div>
+
+	<div class="mb-3">
+		<label class="form-label">Password</label>
+		<input type="password" class="form-control" asp-for="password" placeholder="Password" />
+	</div>
+
+	<div class="text-center mt-4">
+		<button class="btn btn-outline-success">Log In</button>
+	</div>
+
+	@if (Model.statusString != "")
+	{
+		<div class="alert alert-danger text-center mt-3 mb-0">
+			<label class="form-label">@Model.statusString</label>
+		</div>
+	}
+</form>

@@ -134,7 +134,7 @@
 <p>What if Staff wants an <b>Approve</b> button and a <b>Deny</b> button on the same page? If both just trigger <code>OnPost()</code>, C# won't know which button you clicked.</p>
 <p>Solution: add <code>asp-page-handler="Approve"</code> to the button in HTML, and name your C# function <code>OnPostApprove()</code>! Same thing for Deny -> <code>OnPostDeny()</code>.</p>
 
-<pre class="bg-light p-3 border rounded"><code>&lt;form method="post"&gt;
+<pre class="p-3 border rounded"><code>&lt;form method="post"&gt;
     &lt;button asp-page-handler="Approve" class="btn btn-success"&gt;Approve&lt;/button&gt;
     &lt;button asp-page-handler="Deny" class="btn btn-danger"&gt;Deny&lt;/button&gt;
 &lt;/form&gt;</code></pre>
@@ -142,7 +142,7 @@
 <h5>4: Using Classes inside a Table</h5>
 <p><code>List&lt;string&gt;</code> only holds one piece of text. For things like Inmates (who have an ID, Name, and Cell), just make a normal C# class with public variables, make a <code>List&lt;Inmate&gt;</code>, and loop through it to build table rows:</p>
 
-<pre class="bg-light p-3 border rounded"><code>&lt;table class="table table-bordered"&gt;
+<pre class="p-3 border rounded"><code>&lt;table class="table table-bordered"&gt;
     &lt;tr&gt;
         &lt;th&gt;Name&lt;/th&gt;
         &lt;th&gt;Cell&lt;/th&gt;

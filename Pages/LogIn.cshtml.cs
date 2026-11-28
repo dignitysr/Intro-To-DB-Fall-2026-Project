@@ -20,8 +20,8 @@ namespace Checkpoint_19_Database.Pages
         }
         public void OnPost()
         {
-            AccessLevel accessLevel = controller.LogIn(username, password);
-            if (accessLevel == AccessLevel.NONE) statusString = "No account exists matching these parameters.";
+            DEFS.AccessLevel accessLevel = controller.LogIn(username, password);
+            if (accessLevel == DEFS.AccessLevel.NONE) statusString = "No account exists matching these parameters.";
             else
             {
                 HttpContext.Session.SetInt32("accessLevel", (int)accessLevel);

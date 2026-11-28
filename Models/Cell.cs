@@ -5,6 +5,6 @@
         public int cellNumber;
         public int block;
         public int floor;
-        public CellType cellType;
+        public DEFS.CellType cellType;
     }
 }

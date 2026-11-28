@@ -1,0 +1,95 @@
+﻿@page
+@model Checkpoint_19_Database.Pages.MedicalStaffModel
+@{
+}
+
+<div class="text-center">
+	<h4 class="form-label mb-4">Welcome, Medical Staff</h4>
+
+	<div class="card p-3 shadow-sm">
+		<div>
+			<form method="post">
+				<h5 class="form-label text-center mb-2">Medical Log Lookup</h5>
+				<div class="mb-4 mt-3">
+					<label class="form-label text-center">Select Inmate</label>
+					<input class="form-control text-center" list="inmateOptions" placeholder="Input an inmate or pick from the list..." />
+					<datalist id="inmateOptions">
+						@foreach (Inmate inmate in Model.inmates)
+							{
+							<option value="@(inmate.inmateID)">@(inmate.firstName + " " + inmate.middleName + " " + inmate.lastName)</option>
+							}
+					</datalist>
+				</div>
+				<button class="btn btn-primary mb-4" type="submit">Fetch Log</button>
+			</form>
+		</div>
+
+		@if (true)
+		{
+			<div class="card p-3 shadow-sm">
+				<div class="text-center mb-4">
+					<h4 class="form-label">Inmate Name</h4>
+					<div class="d-flex justify-content-center align-items-center gap-2 mt-2">
+						<span class="badge bg-danger fs-6">Blood Type: </span>
+						<select class="form-select w-auto">
+							<option>O</option>
+							<option>A</option>
+							<option>B</option>
+							<option>AB</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="row mb-4">
+					<div class="col">
+						<span class="badge bg-dark-subtle fs-6">Allergies</span>
+						<ul class="list-group list-group-flush w-75 mx-auto mt-3 mb-4">
+							<li class="list-group-item bg-transparent d-flex justify-content-between align-items-center">
+								<span>Peanuts</span>
+								<button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+							</li>
+							<li class="list-group-item bg-transparent d-flex justify-content-between align-items-center">
+								<span>Potatoes</span>
+								<button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+							</li>
+						</ul>
+						<input type="text" class="form-control w-75 mx-auto text-center p-2 mb-3" placeholder="Allergy Name" />
+						<button class="btn btn-outline-light">Add New Allergy</button>
+					</div>
+					<div class="col">
+						<span class="badge bg-dark-subtle fs-6">Surgical History</span>
+						<ul class="list-group list-group-flush w-75 mx-auto mt-3 mb-4">
+							<li class="list-group-item bg-transparent d-flex justify-content-between align-items-center">
+								<span>Peanuts</span>
+								<button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+							</li>
+							<li class="list-group-item bg-transparent d-flex justify-content-between align-items-center">
+								<span>Potatoes</span>
+								<button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+							</li>
+						</ul>
+						<input type="text" class="form-control w-75 mx-auto text-center p-2 mb-3" placeholder="Surgery Name" />
+						<button class="btn btn-outline-light">Add New Surgery</button>
+					</div>
+					<div class="col">
+						<span class="badge bg-dark-subtle fs-6">Chronic Illnesses</span>
+						<ul class="list-group list-group-flush w-75 mx-auto mt-3 mb-4">
+							<li class="list-group-item bg-transparent d-flex justify-content-between align-items-center">
+								<span>Peanuts</span>
+								<button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+							</li>
+							<li class="list-group-item bg-transparent d-flex justify-content-between align-items-center">
+								<span>Potatoes</span>
+								<button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+							</li>
+						</ul>
+						<input type="text" class="form-control w-75 mx-auto text-center p-2 mb-3" placeholder="Illness Name" />
+						<button class="btn btn-outline-light">Add New Illness</button>
+					</div>
+				</div>
+
+				<button type="submit" class="btn btn-primary w-50 mx-auto">Submit Changes</button>
+			</div>
+		}
+	</div>
+</div>

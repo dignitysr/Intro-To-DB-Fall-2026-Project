@@ -7,7 +7,6 @@ namespace Checkpoint_19_Database.Models
     {
         public enum CellType { HOLDING, MEDICAL, PROTECTIVE_CUSTODY, SOLITARY, DORMITORY, DOUBLE, SINGLE }
         public enum AccessLevel { CITIZEN, GUARD, MEDICAL_STAFF, ADMINISTRATION, WARDEN, NONE };
-        public enum BloodType { O, A, B, AB };
 
         public static Inmate ConvertInmateRowToObject(DataRow inmateRow) {
             Inmate inmate = new Inmate();
@@ -20,6 +19,16 @@ namespace Checkpoint_19_Database.Models
             inmate.releaseDate = Convert.ToString(inmateRow["Release_date"]);
             inmate.cellNumber = Convert.ToInt16(inmateRow["Cell_Number"]);
             return inmate;
+        }
+
+        public static MedicalLog ConvertMedicalLogResultToObject(string inmateID, DataRow medicalLogRow, DataTable allergies, DataTable surgeries, DataTable illnesses) {
+            MedicalLog medicalLog = new MedicalLog();
+            medicalLog.inmateID = inmateID;
+            medicalLog.bloodType = Convert.ToString(medicalLogRow["Blood_Type"]);
+            foreach (DataRow allergy in allergies.Rows) medicalLog.allergies.Add(Convert.ToString(allergy["Allergy"]));
+            foreach (DataRow surgery in surgeries.Rows) medicalLog.surgicalHistory.Add(Convert.ToString(surgery["Surgical_History"]));
+            foreach (DataRow illness in illnesses.Rows) medicalLog.chronicIllnesses.Add(Convert.ToString(illness["Chronic_Illness"]));
+            return medicalLog;
         }
     }
 }

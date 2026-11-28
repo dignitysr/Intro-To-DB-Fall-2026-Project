@@ -41,5 +41,67 @@ namespace Checkpoint_19_Database.Database
             return dbMan.ExecuteReader(query);
         }
 
+        public Inmate GetInmate(string inmateID) {
+            string query = "SELECT * FROM Inmates WHERE ID = '" + inmateID + "';";
+            DataTable inmateResult = dbMan.ExecuteReader(query);
+            if (inmateResult.Rows.Count == 0) return null;
+            return DEFS.ConvertInmateRowToObject(dbMan.ExecuteReader(query).Rows[0]);
+        }
+
+        public MedicalLog GetMedicalLog(string inmateID) {
+            string query = "SELECT Blood_Type FROM MedicalLog WHERE Inmate_ID = '" + inmateID + "';";
+            DataTable bloodTypeResult = dbMan.ExecuteReader(query);
+            if (bloodTypeResult.Rows.Count == 0) return null;
+            DataRow bloodTypeRow = dbMan.ExecuteReader(query).Rows[0];
+            query = "SELECT Allergy FROM Allergies WHERE Inmate_ID = '" + inmateID + "';";
+            DataTable allergies = dbMan.ExecuteReader(query);
+            query = "SELECT Surgical_History FROM SurgicalHistory WHERE Inmate_ID = '" + inmateID + "';";
+            DataTable surgeries = dbMan.ExecuteReader(query);
+            query = "SELECT Chronic_Illness FROM ChronicIllnesses WHERE Inmate_ID = '" + inmateID + "';";
+            DataTable illnesses = dbMan.ExecuteReader(query);
+            return DEFS.ConvertMedicalLogResultToObject(inmateID, bloodTypeRow, allergies, surgeries, illnesses);
+        }
+
+        public void UpdateMedicalLog(MedicalLog medicalLog)
+        {
+            Console.WriteLine(medicalLog.inmateID);
+            string query = "SELECT COUNT(*) FROM MedicalLog WHERE Inmate_ID = '" + medicalLog.inmateID + "';";
+            switch (dbMan.ExecuteScalar(query)) {
+                case 0:
+                    query = "INSERT INTO MedicalLog VALUES ('" + medicalLog.inmateID + "', '" + medicalLog.bloodType + "');";
+                    break;
+                default:
+                    query = "UPDATE MedicalLog SET Blood_Type = '" + medicalLog.bloodType + "' WHERE Inmate_ID = '" + medicalLog.inmateID + "';";
+                    break;
+            }
+            dbMan.ExecuteNonQuery(query);
+
+            query = "DELETE FROM Allergies WHERE Inmate_ID = '" + medicalLog.inmateID + "';";
+            dbMan.ExecuteNonQuery(query);
+
+            foreach (string allergy in medicalLog.allergies)
+            {
+                query = "INSERT INTO Allergies VALUES ('" + medicalLog.inmateID + "', '" + allergy + "');";
+                dbMan.ExecuteNonQuery(query);
+            }
+
+            query = "DELETE FROM SurgicalHistory WHERE Inmate_ID = '" + medicalLog.inmateID + "';";
+            dbMan.ExecuteNonQuery(query);
+
+            foreach (string surgery in medicalLog.surgicalHistory)
+            {
+                query = "INSERT INTO SurgicalHistory VALUES ('" + medicalLog.inmateID + "', '" + surgery + "');";
+                dbMan.ExecuteNonQuery(query);
+            }
+
+            query = "DELETE FROM ChronicIllnesses WHERE Inmate_ID = '" + medicalLog.inmateID + "';";
+            dbMan.ExecuteNonQuery(query);
+
+            foreach (string illness in medicalLog.chronicIllnesses)
+            {
+                query = "INSERT INTO ChronicIllnesses VALUES ('" + medicalLog.inmateID + "', '" + illness + "');";
+                dbMan.ExecuteNonQuery(query);
+            }
+        }
     }
 }

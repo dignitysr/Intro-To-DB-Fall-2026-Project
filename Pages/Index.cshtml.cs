@@ -13,5 +13,13 @@ namespace Checkpoint_19_Database.Pages
         {
             return RedirectToPage("/LogIn");
         }
+        public IActionResult OnPostMedicalStaff()
+        {
+            return RedirectToPage("/MedicalStaff");
+        }
+        public IActionResult OnPostAdmin()
+        {
+            return RedirectToPage("/Administration");
+        }
     }
 }

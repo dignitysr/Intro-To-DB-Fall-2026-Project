@@ -1,11 +1,18 @@
-﻿namespace Checkpoint_19_Database.Models
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace Checkpoint_19_Database.Models
 {
     public class MedicalLog
     {
-        public string inmateID;
-        public DEFS.BloodType bloodType;
-        public List<string> allergies;
-        public List<string> chronicIllnesses;
-        public List<string> surgicalHistory;
+        [BindProperty]
+        public string inmateID { get; set; } = "";
+        [BindProperty]
+        public string bloodType { get; set; } = "";
+        [BindProperty]
+        public List<string> allergies { get; set; } = [];
+        [BindProperty]
+        public List<string> chronicIllnesses { get; set; } = [];
+        [BindProperty]
+        public List<string> surgicalHistory { get; set; } = [];
     }
 }

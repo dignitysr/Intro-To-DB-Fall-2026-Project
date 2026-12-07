@@ -1,0 +1,245 @@
+﻿@page
+@{
+    ViewData["Title"] = "Warden";
+}
+
+<div class="container mt-4">
+    <h1 class="fw-bolder text-center">Hello Warden!</h1>
+    <p class="text-muted text-center">Induct or remove inmates and guards, and manage staff wages.</p>
+
+    <hr />
+
+    
+    <div class="card p-4 mb-4 shadow-sm">
+        <h3 class="mb-3">1. Induct or Remove Inmates</h3>
+
+        <!--Induct New Inmate -->
+        <h5 class="text-primary mb-2">Induct New Inmate</h5>
+        <form method="post" class="mb-4">
+            <div class="row">
+                <div class="col-md-3 mb-2">
+                    <label class="form-label fw-bold">Inmate ID:</label>
+                    <input type="text" name="InmateId" class="form-control" required />
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label fw-bold">SSID:</label>
+                    <input type="text" name="SSID" class="form-control" required />
+                </div>
+                <div class="col-md-2 mb-2">
+                    <label class="form-label fw-bold">First Name:</label>
+                    <input type="text" name="FirstName" class="form-control" required />
+                </div>
+                <div class="col-md-2 mb-2">
+                    <label class="form-label fw-bold">Middle Initial:</label>
+                    <input type="text" name="MiddleInitial" maxlength="1" class="form-control" />
+                </div>
+                <div class="col-md-2 mb-2">
+                    <label class="form-label fw-bold">Last Name:</label>
+                    <input type="text" name="LastName" class="form-control" required />
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label fw-bold">Crime:</label>
+                    <input type="text" name="Crime" class="form-control" required />
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label fw-bold">Admission Date:</label>
+                    <input type="date" name="AdmissionDate" class="form-control" required />
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label fw-bold">Release Date:</label>
+                    <input type="date" name="ReleaseDate" class="form-control" />
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label fw-bold">Cell:</label>
+                    <select name="CellId" class="form-select" required>
+                        <option value="">-- Select Cell --</option>
+                        <!-- Populate from Cell table -->
+                    </select>
+                </div>
+            </div>
+            <button type="submit" name="ActionType" value="InductInmate" class="btn btn-primary mt-2">Induct Inmate</button>
+        </form>
+
+        <hr />
+
+        <!-- Search & Remove Inmate -->
+        <h5 class="text-danger mb-2">Search & Remove Inmate</h5>
+        <form method="get" class="mb-3">
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <label class="form-label fw-bold">Select Inmate:</label>
+                    <select name="SelectedInmateId" class="form-select">
+                        <option value="">-- Choose Inmate to View --</option>
+                        <!--Populate with all Inmates (ID - Full Name) -->
+                    </select>
+                </div>
+                <div class="col-md-2 mb-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-secondary w-100">Show</button>
+                </div>
+            </div>
+        </form>
+
+        <!--Selected Inmate Details & Remove Button -->
+        <form method="post">
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>SSID</th>
+                        <th>Full Name</th>
+                        <th>Crime</th>
+                        <th>Admission Date</th>
+                        <th>Release Date</th>
+                        <th>Cell</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Display selected inmate row when SelectedInmateId is chosen -->
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <input type="hidden" name="DeleteInmateId" value="" />
+                            <button type="submit" name="ActionType" value="RemoveInmate" class="btn btn-danger btn-sm">Remove</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </form>
+    </div>
+
+    <div class="card p-4 mb-4 shadow-sm">
+        <h3 class="mb-3">2. Induct or Remove Guards</h3>
+
+        <!--Induct New Guard -->
+        <h5 class="text-primary mb-2">Induct New Guard</h5>
+        <form method="post" class="mb-4">
+            <div class="row">
+                <div class="col-md-3 mb-2">
+                    <label class="form-label fw-bold">Staff ID:</label>
+                    <input type="text" name="StaffId" class="form-control" required />
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label fw-bold">SSID:</label>
+                    <input type="text" name="SSID" class="form-control" required />
+                </div>
+                <div class="col-md-2 mb-2">
+                    <label class="form-label fw-bold">First Name:</label>
+                    <input type="text" name="FirstName" class="form-control" required />
+                </div>
+                <div class="col-md-2 mb-2">
+                    <label class="form-label fw-bold">Middle Initial:</label>
+                    <input type="text" name="MiddleInitial" maxlength="1" class="form-control" />
+                </div>
+                <div class="col-md-2 mb-2">
+                    <label class="form-label fw-bold">Last Name:</label>
+                    <input type="text" name="LastName" class="form-control" required />
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label class="form-label fw-bold">Wage:</label>
+                    <input type="number" step="0.01" name="Wage" class="form-control" required />
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label class="form-label fw-bold">Assigned Cell:</label>
+                    <select name="AssignedCell" class="form-select" required>
+                        <option value="">-- Select Cell --</option>
+                        <!-- Populate from Cell table -->
+                    </select>
+                </div>
+            </div>
+            <button type="submit" name="ActionType" value="InductGuard" class="btn btn-primary mt-2">Induct Guard</button>
+        </form>
+
+        <hr />
+
+        <!-- Search & Remove Guard -->
+        <h5 class="text-danger mb-2">Search & Remove Guard</h5>
+        <form method="get" class="mb-3">
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <label class="form-label fw-bold">Select Guard:</label>
+                    <select name="SelectedGuardId" class="form-select">
+                        <option value="">-- Choose Guard to View --</option>
+                        <!--Populate with all Guards (ID - Full Name) -->
+                    </select>
+                </div>
+                <div class="col-md-2 mb-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-secondary w-100">Show</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Selected Guard Details & Remove Button -->
+        <form method="post">
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>SSID</th>
+                        <th>Full Name</th>
+                        <th>Wage</th>
+                        <th>Assigned Cell</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!--Display selected guard row when SelectedGuardId is chosen -->
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <input type="hidden" name="DeleteGuardId" value="" />
+                            <button type="submit" name="ActionType" value="RemoveGuard" class="btn btn-danger btn-sm">Remove</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </form>
+    </div>
+
+
+
+    <div class="card p-4 mb-4 shadow-sm">
+        <h3 class="mb-3">3. Manage Guard and Staff Wages</h3>
+        <form method="post">
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <label class="form-label fw-bold">Select Staff:</label>
+                    <select name="StaffId" class="form-select" required>
+                        <option value="">-- Select Staff --</option>
+                        <!-- Populate from Staff table -->
+                    </select>
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label class="form-label fw-bold">New Wage:</label>
+                    <input type="number" step="0.01" name="Wage" class="form-control" required />
+                </div>
+            </div>
+            <button type="submit" name="ActionType" value="UpdateWage" class="btn btn-success mt-2">Update Wage</button>
+        </form>
+
+        <table class="table table-bordered mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>Staff ID</th>
+                    <th>SSID</th>
+                    <th>Full Name</th>
+                    <th>Role</th>
+                    <th>Wage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!--Populate from Staff table -->
+            </tbody>
+        </table>
+    </div>
+</div>

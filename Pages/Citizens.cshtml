@@ -1,0 +1,189 @@
+﻿@page
+@{
+    ViewData["Title"] = "Citizens";
+}
+
+<div class="container mt-4">
+    <h1 class="fw-bolder text-center">Citizen Portal</h1>
+    <p class="text-muted text-center">Search inmates, request visitation invitations, and send or track packages and funds.</p>
+
+    <hr />
+
+  
+    <div class="card p-4 mb-4 shadow-sm">
+        <h3 class="mb-2">1. Search Inmates</h3>
+        <p class="text-muted">Select an inmate from the combo box to view their details.</p>
+
+        <form method="get" class="mb-3">
+            <div class="row">
+                <div class="col-md-10 mb-2">
+                    <label class="form-label fw-bold">Select Inmate (Name):</label>
+                    <select name="SelectedInmateId" class="form-select">
+                        <option value="">-- Select Inmate --</option>
+                        <!-- PHASE 2: Populate with all Inmates from database -->
+                    </select>
+                </div>
+
+                <div class="col-md-2 mb-2 d-flex align-items-end">
+                    <button type="submit" name="ActionType" value="SearchInmates" class="btn btn-primary w-100">Show</button>
+                </div>
+            </div>
+        </form>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Inmate ID</th>
+                    <th>Full Name</th>
+                    <th>Crime</th>
+                    <th>Admission Date</th>
+                    <th>Release Date</th>
+                    <th>Cell (Block / Floor / No)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- PHASE 2: Populate matching row from Inmates and Cell -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card p-4 mb-4 shadow-sm">
+        <h3 class="mb-2">2. Request Visitation Invitation</h3>
+        <p class="text-muted">Submit a visitation request to meet with an inmate.</p>
+
+        <form method="post" class="mb-4">
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-bold">Citizen SSN:</label>
+                    <input type="text" name="CitizenSSN" class="form-control" required />
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-bold">First Name:</label>
+                    <input type="text" name="FirstName" class="form-control" required />
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-bold">Middle Initial:</label>
+                    <input type="text" name="MiddleInitial" maxlength="1" class="form-control" />
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-bold">Last Name:</label>
+                    <input type="text" name="LastName" class="form-control" required />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label fw-bold">Select Inmate:</label>
+                    <select name="InmateId" class="form-select" required>
+                        <option value="">-- Select Inmate --</option>
+                        <!-- PHASE 2: Populate from Inmates table -->
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label fw-bold">Preferred Visit Date:</label>
+                    <input type="date" name="VisitDate" class="form-control" required />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label fw-bold">Request Details / Relationship:</label>
+                    <input type="text" name="RequestDetails" class="form-control" required />
+                </div>
+            </div>
+
+            <button type="submit" name="ActionType" value="RequestVisitation" class="btn btn-primary">Submit Visitation Request</button>
+        </form>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Request ID</th>
+                    <th>Inmate Name</th>
+                    <th>Request Details</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- PHASE 2: Populate citizen visitation requests from Citizen Requests -->
+            </tbody>
+        </table>
+    </div>
+
+   
+    <div class="card p-4 mb-4 shadow-sm">
+        <h3 class="mb-2">3. Send Packages or Funds</h3>
+        <p class="text-muted">Send a care package or transfer funds to an incarcerated relative.</p>
+
+        <form method="post">
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-bold">Citizen SSN:</label>
+                    <input type="text" name="CitizenSSN" class="form-control" required />
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-bold">Select Inmate:</label>
+                    <select name="InmateId" class="form-select" required>
+                        <option value="">-- Select Inmate --</option>
+                        <!-- PHASE 2: Populate from Inmates table -->
+                    </select>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-bold">Delivery Type:</label>
+                    <select name="DeliveryType" class="form-select" required>
+                        <option value="Package">Package</option>
+                        <option value="Funds">Funds</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-bold">Package Contents / Fund Amount:</label>
+                    <input type="text" name="RequestDetails" class="form-control" required />
+                </div>
+            </div>
+
+            <button type="submit" name="ActionType" value="SendPackageOrFunds" class="btn btn-success">Send Package / Funds</button>
+        </form>
+    </div>
+
+   
+    <div class="card p-4 mb-4 shadow-sm">
+        <h3 class="mb-2">4. Track Package / Fund Status</h3>
+        <p class="text-muted">Enter your SSN or Request ID to check delivery and approval status.</p>
+
+        <form method="get" class="mb-3">
+            <div class="row">
+                <div class="col-md-5 mb-2">
+                    <label class="form-label fw-bold">Citizen SSN:</label>
+                    <input type="text" name="TrackCitizenSSN" class="form-control" />
+                </div>
+
+                <div class="col-md-5 mb-2">
+                    <label class="form-label fw-bold">Request / Tracking ID:</label>
+                    <input type="text" name="TrackRequestId" class="form-control" />
+                </div>
+
+                <div class="col-md-2 mb-2 d-flex align-items-end">
+                    <button type="submit" name="ActionType" value="TrackStatus" class="btn btn-secondary w-100">Track</button>
+                </div>
+            </div>
+        </form>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Request ID</th>
+                    <th>Inmate Name</th>
+                    <th>Type</th>
+                    <th>Details / Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- PHASE 2: Populate matching package and fund records from Citizen Requests -->
+            </tbody>
+        </table>
+    </div>
+</div>

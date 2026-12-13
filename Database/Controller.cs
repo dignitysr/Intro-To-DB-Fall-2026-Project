@@ -125,5 +125,24 @@ namespace Checkpoint_19_Database.Database
             Console.WriteLine(requestID);
             return dbMan.ExecuteNonQuery(query);
         }
+        
+            public bool InductInmate(int Inmate_ID, int SSID, string First_Name, string Middle_Initial, string Last_Name, string Crime, string Admission_Date, string Release_Date, int Cell)
+        {
+            
+                
+                string Query = "INSERT INTO Inmates (ID, SSID, First_name, Middle_name, Last_name, Admission_date, Release_date, Cell_Number) VALUES ('" + Inmate_ID + "', " + SSID + ", '" + First_Name + "', '" + Middle_Initial + "', '" + Last_Name + "', '" + Admission_Date + "', " + Release_Date + ", " + Cell + ");";
+                dbMan.ExecuteNonQuery(Query);
+
+                if (!string.IsNullOrEmpty(Crime))
+                {
+                    string crimeQuery = "INSERT INTO Crime (InmateID, Crime_discription) VALUES ('" + Inmate_ID + "', '" + Crime + "');";
+                    dbMan.ExecuteNonQuery(crimeQuery);
+                }
+
+                return true;
+           
+        }
     }
-}
+    }
+   
+   

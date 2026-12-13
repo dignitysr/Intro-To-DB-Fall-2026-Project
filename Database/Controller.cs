@@ -126,7 +126,7 @@ namespace Checkpoint_19_Database.Database
             return dbMan.ExecuteNonQuery(query);
         }
         
-            public bool InductInmate(int Inmate_ID, int SSID, string First_Name, string Middle_Initial, string Last_Name, string Crime, string Admission_Date, string Release_Date, int Cell) // innsert intmare used in warder form
+            public bool InductInmate(string Inmate_ID, int SSID, string First_Name, string Middle_Initial, string Last_Name, string Crime, string Admission_Date, string Release_Date, int Cell) // innsert intmare used in warder form
         {    
                 string Query = "INSERT INTO Inmates (ID, SSID, First_name, Middle_name, Last_name, Admission_date, Release_date, Cell_Number) VALUES ('" + Inmate_ID + "', " + SSID + ", '" + First_Name + "', '" + Middle_Initial + "', '" + Last_Name + "', '" + Admission_Date + "', " + Release_Date + ", " + Cell + ");";
                 dbMan.ExecuteNonQuery(Query);

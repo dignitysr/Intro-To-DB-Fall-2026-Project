@@ -96,5 +96,12 @@ namespace Checkpoint_19_Database.Models
 
 
         }
+
+        public static string GetFormattedCellString(Cell cell)
+        {
+            string cellForm = cell.cellNumber + " - Block " + cell.block + " (Floor " + cell.floor + ")";
+            return cellForm;
+        }
+
     }
 }

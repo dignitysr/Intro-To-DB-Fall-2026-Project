@@ -1,8 +1,7 @@
 ﻿@page
+@model Checkpoint_19_Database.Pages.WardenModel
 @{
-    ViewData["Title"] = "Warden";
 }
-
 <div class="container mt-4">
     <h1 class="fw-bolder text-center">Hello Warden!</h1>
     <p class="text-muted text-center">Induct or remove inmates and guards, and manage staff wages.</p>
@@ -19,75 +18,81 @@
             <div class="row">
                 <div class="col-md-3 mb-2">
                     <label class="form-label fw-bold">Inmate ID:</label>
-                    <input type="text" name="InmateId" class="form-control" required />
+                    <input type="text" asp-for="Inmate_ID" class="form-control" required />
                 </div>
                 <div class="col-md-3 mb-2">
                     <label class="form-label fw-bold">SSID:</label>
-                    <input type="text" name="SSID" class="form-control" required />
+                    <input type="text" asp-for="SSID" class="form-control" required />
                 </div>
                 <div class="col-md-2 mb-2">
                     <label class="form-label fw-bold">First Name:</label>
-                    <input type="text" name="FirstName" class="form-control" required />
+                    <input type="text" asp-for="First_Name" class="form-control" required />
                 </div>
                 <div class="col-md-2 mb-2">
                     <label class="form-label fw-bold">Middle Initial:</label>
-                    <input type="text" name="MiddleInitial" maxlength="1" class="form-control" />
+                    <input type="text" asp-for="Middle_Initial" maxlength="1" class="form-control" />
                 </div>
                 <div class="col-md-2 mb-2">
                     <label class="form-label fw-bold">Last Name:</label>
-                    <input type="text" name="LastName" class="form-control" required />
+                    <input type="text" asp-for="Last_Name" class="form-control" required />
                 </div>
                 <div class="col-md-3 mb-2">
                     <label class="form-label fw-bold">Crime:</label>
-                    <input type="text" name="Crime" class="form-control" required />
+                    <input type="text" asp-for="Crime" class="form-control" required />
                 </div>
                 <div class="col-md-3 mb-2">
                     <label class="form-label fw-bold">Admission Date:</label>
-                    <input type="date" name="AdmissionDate" class="form-control" required />
+                    <input type="date" asp-for="Admission_Date" class="form-control" required />
                 </div>
                 <div class="col-md-3 mb-2">
                     <label class="form-label fw-bold">Release Date:</label>
-                    <input type="date" name="ReleaseDate" class="form-control" />
+                    <input type="date" asp-for="Release_Date" class="form-control" />
                 </div>
                 <div class="col-md-3 mb-2">
                     <label class="form-label fw-bold">Cell:</label>
-                    <select name="CellId" class="form-select" required>
+                    <select asp-for="Cell" class="form-select" required>
                         <option value="">-- Select Cell --</option>
-                        <!-- Populate from Cell table -->
+                        @foreach (var cell in Model.cells)
+                        {
+                            <option value="@cell.cellNumber">@(cell.cellNumber + " - Block " + cell.block + " (Floor " + cell.floor + ")")</option>
+                        }
                     </select>
                 </div>
             </div>
-            <button type="submit" name="ActionType" value="InductInmate" class="btn btn-primary mt-2">Induct Inmate</button>
+            <button type="submit" name="ActionType" value="InductInmate" asp-page-handler="InductInmate" class="btn btn-primary mt-2">Induct Inmate</button>
         </form>
 
         <hr />
 
         <!-- Search & Remove Inmate -->
         <h5 class="text-danger mb-2">Search & Remove Inmate</h5>
-        <form method="get" class="mb-3">
+        <form method="post" class="mb-3">
             <div class="row">
                 <div class="col-md-6 mb-2">
                     <label class="form-label fw-bold">Select Inmate:</label>
-                    <select name="SelectedInmateId" class="form-select">
+                    <select name="SelectedInmateId" asp-for="SelectedInmateId" class="form-select">
                         <option value="">-- Choose Inmate to View --</option>
-                        <!--Populate with all Inmates (ID - Full Name) -->
+                        @foreach (Inmate inmate in Model.inmates)
+                        {
+                            <option value="@(inmate.inmateID)">@(inmate.firstName + " " + inmate.middleName + " " + inmate.lastName)</option>
+                        }
                     </select>
                 </div>
                 <div class="col-md-2 mb-2 d-flex align-items-end">
-                    <button type="submit" class="btn btn-secondary w-100">Show</button>
+                    <button type="submit" asp-page-handler="GetInmate" class="btn btn-secondary w-100">Show</button>
                 </div>
             </div>
         </form>
 
         <!--Selected Inmate Details & Remove Button -->
         <form method="post">
+            <input type="hidden" name="SelectedInmateId" asp-for="SelectedInmateId" />
             <table class="table table-bordered">
                 <thead class="table-dark">
                     <tr>
                         <th>ID</th>
                         <th>SSID</th>
                         <th>Full Name</th>
-                        <th>Crime</th>
                         <th>Admission Date</th>
                         <th>Release Date</th>
                         <th>Cell</th>
@@ -95,20 +100,21 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Display selected inmate row when SelectedInmateId is chosen -->
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td>
-                            <input type="hidden" name="DeleteInmateId" value="" />
-                            <button type="submit" name="ActionType" value="RemoveInmate" class="btn btn-danger btn-sm">Remove</button>
-                        </td>
-                    </tr>
+					@if (Model.SelectedInmate != null)
+					{
+						<tr>
+                            <td>@Model.SelectedInmate.inmateID</td>
+                            <td>@Model.SelectedInmate.SSID</td>
+                            <td>@(Model.SelectedInmate.firstName + " " + Model.SelectedInmate.middleName + " " + Model.SelectedInmate.lastName)</td>
+							<td>@Model.SelectedInmate.admissionDate</td>
+							<td>@Model.SelectedInmate.releaseDate</td>
+							<td>@Model.SelectedInmate.cellNumber</td>
+							<td>
+								<input type="hidden" name="DeleteInmateId" value="@Model.SelectedInmate.inmateID" />
+								<button type="submit" name="ActionType" value="RemoveInmate" asp-page-handler="RemoveInmate" class="btn btn-danger btn-sm">Remove</button>
+							</td>
+						</tr>
+					}
                 </tbody>
             </table>
         </form>
@@ -117,66 +123,75 @@
     <div class="card p-4 mb-4 shadow-sm">
         <h3 class="mb-3">2. Induct or Remove Guards</h3>
 
+
         <!--Induct New Guard -->
         <h5 class="text-primary mb-2">Induct New Guard</h5>
-        <form method="post" class="mb-4">
+        <form method="post" asp-page-handler="InductGuard" class="mb-4">
             <div class="row">
                 <div class="col-md-3 mb-2">
                     <label class="form-label fw-bold">Staff ID:</label>
-                    <input type="text" name="StaffId" class="form-control" required />
+                    <input type="text" asp-for="Staff_ID" class="form-control" required />
                 </div>
                 <div class="col-md-3 mb-2">
                     <label class="form-label fw-bold">SSID:</label>
-                    <input type="text" name="SSID" class="form-control" required />
+                    <input type="text" asp-for="SSID_G" class="form-control" required />
                 </div>
                 <div class="col-md-2 mb-2">
                     <label class="form-label fw-bold">First Name:</label>
-                    <input type="text" name="FirstName" class="form-control" required />
+                    <input type="text" asp-for="First_Name_G" class="form-control" required />
                 </div>
                 <div class="col-md-2 mb-2">
                     <label class="form-label fw-bold">Middle Initial:</label>
-                    <input type="text" name="MiddleInitial" maxlength="1" class="form-control" />
+                    <input type="text" asp-for="Middle_Initial_G" maxlength="1" class="form-control" />
                 </div>
                 <div class="col-md-2 mb-2">
                     <label class="form-label fw-bold">Last Name:</label>
-                    <input type="text" name="LastName" class="form-control" required />
+                    <input type="text" asp-for="Last_Name_G" class="form-control" required />
                 </div>
                 <div class="col-md-6 mb-2">
                     <label class="form-label fw-bold">Wage:</label>
-                    <input type="number" step="0.01" name="Wage" class="form-control" required />
+                    <input type="number" step="0.01" asp-for="Wage" class="form-control" required />
                 </div>
                 <div class="col-md-6 mb-2">
                     <label class="form-label fw-bold">Assigned Cell:</label>
-                    <select name="AssignedCell" class="form-select" required>
+                    <select asp-for="Assigned_Cell" class="form-select" required>
                         <option value="">-- Select Cell --</option>
-                        <!-- Populate from Cell table -->
+                        @foreach (var cell in Model.cells)
+                        {
+                            <option value="@cell.cellNumber">@(cell.cellNumber + " - Block " + cell.block + " (Floor " + cell.floor + ")")</option>
+                        }
                     </select>
                 </div>
             </div>
-            <button type="submit" name="ActionType" value="InductGuard" class="btn btn-primary mt-2">Induct Guard</button>
+            <button type="submit" class="btn btn-primary mt-2">Induct Guard</button>
         </form>
 
         <hr />
 
         <!-- Search & Remove Guard -->
         <h5 class="text-danger mb-2">Search & Remove Guard</h5>
-        <form method="get" class="mb-3">
+        <form method="post" class="mb-3">
             <div class="row">
                 <div class="col-md-6 mb-2">
                     <label class="form-label fw-bold">Select Guard:</label>
                     <select name="SelectedGuardId" class="form-select">
                         <option value="">-- Choose Guard to View --</option>
-                        <!--Populate with all Guards (ID - Full Name) -->
+                      @foreach (Guard guard in Model.guards)
+                        {
+                            <option value="@(guard.id)">@(guard.firstName + " " + guard.middleName + " " + guard.lastName)</option>
+                        }
+                        
                     </select>
                 </div>
                 <div class="col-md-2 mb-2 d-flex align-items-end">
-                    <button type="submit" class="btn btn-secondary w-100">Show</button>
+                    <button type="submit" asp-page-handler="ShowGuard" class="btn btn-secondary w-100">Show</button>
                 </div>
             </div>
         </form>
 
         <!-- Selected Guard Details & Remove Button -->
         <form method="post">
+            <input type="hidden" name="SelectedGuardId" asp-for="SelectedGuardId" />
             <table class="table table-bordered">
                 <thead class="table-dark">
                     <tr>
@@ -189,18 +204,20 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <!--Display selected guard row when SelectedGuardId is chosen -->
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td>
-                            <input type="hidden" name="DeleteGuardId" value="" />
-                            <button type="submit" name="ActionType" value="RemoveGuard" class="btn btn-danger btn-sm">Remove</button>
-                        </td>
-                    </tr>
+                    @if (Model.SelectedGuard != null)
+					{
+						<tr>
+                            <td>@Model.SelectedGuard.id</td>
+                            <td>@Model.SelectedGuard.ssn</td>
+                            <td>@(Model.SelectedGuard.firstName + " " + Model.SelectedGuard.middleName + " " + Model.SelectedGuard.lastName)</td>
+							<td>@Model.SelectedGuard.wage</td>
+                            <td>@Model.SelectedGuard.assignedCell</td>
+                            <td>
+                                <input type="hidden" name="DeleteGuardId" value="" />
+                                <button type="submit" name="ActionType" value="RemoveGuard" asp-page-handler="RemoveGuard" class="btn btn-danger btn-sm">Remove</button>
+                            </td>
+							</tr>
+                    }
                 </tbody>
             </table>
         </form>
@@ -210,36 +227,23 @@
 
     <div class="card p-4 mb-4 shadow-sm">
         <h3 class="mb-3">3. Manage Guard and Staff Wages</h3>
-        <form method="post">
+        <form method="post" asp-page-handler="UpdateWage">
             <div class="row">
                 <div class="col-md-6 mb-2">
                     <label class="form-label fw-bold">Select Staff:</label>
-                    <select name="StaffId" class="form-select" required>
+                    <select asp-for="SelectedstaffId" class="form-select" required>
                         <option value="">-- Select Staff --</option>
-                        <!-- Populate from Staff table -->
+                        @foreach (Staff staff in Model.staffs)
+                        {
+                            <option value="@staff.id">@(staff.firstName + " " + staff.middleName + " " + staff.lastName)</option>
+                        }
                     </select>
                 </div>
                 <div class="col-md-6 mb-2">
                     <label class="form-label fw-bold">New Wage:</label>
-                    <input type="number" step="0.01" name="Wage" class="form-control" required />
+                    <input type="number" step="0.01" asp-for="new_Wage" class="form-control" required />
                 </div>
             </div>
-            <button type="submit" name="ActionType" value="UpdateWage" class="btn btn-success mt-2">Update Wage</button>
+            <button type="submit" asp-page-handler="UpdateStaffWage" class="btn btn-success mt-2">Update Wage</button>
         </form>
-
-        <table class="table table-bordered mt-3">
-            <thead class="table-dark">
-                <tr>
-                    <th>Staff ID</th>
-                    <th>SSID</th>
-                    <th>Full Name</th>
-                    <th>Role</th>
-                    <th>Wage</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!--Populate from Staff table -->
-            </tbody>
-        </table>
     </div>
-</div>

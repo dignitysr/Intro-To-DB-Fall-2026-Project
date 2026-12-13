@@ -73,7 +73,15 @@ namespace Checkpoint_19_Database.Models
         }
         public static Guard ConvertGuardRowToObject(DataRow cellRow)
         {
-            Guard guard = (Guard)ConvertStaffRowToObject(cellRow);
+
+
+            Guard guard = new Guard();
+            guard.id = Convert.ToInt32(cellRow["ID"]);
+            guard.ssn = Convert.ToInt32(cellRow["SSN"]);
+            guard.firstName = Convert.ToString(cellRow["First_Name"]);
+            guard.middleName = Convert.ToString(cellRow["Middle_Name"]);
+            guard.lastName = Convert.ToString(cellRow["Last_Name"]);
+            guard.wage = Convert.ToDouble(cellRow["Wage"]);
             guard.assignedCell = Convert.ToInt32(cellRow["Cell_Number"]);
             return guard;
         }

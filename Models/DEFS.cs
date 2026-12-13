@@ -73,8 +73,20 @@ namespace Checkpoint_19_Database.Models
         }
         public static Guard ConvertGuardRowToObject(DataRow cellRow)
         {
+            Guard guard = (Guard)ConvertStaffRowToObject(cellRow);
+            guard.assignedCell = Convert.ToInt32(cellRow["Cell_Number"]);
+            return guard;
+        }
 
-            return (Guard)ConvertStaffRowToObject(cellRow);
+        public static DisciplinaryIncident ConvertDisciplinaryIncidenRowToObject(DataRow cellRow)
+        {
+            DisciplinaryIncident disciplinaryIncident = new DisciplinaryIncident();
+            disciplinaryIncident.incidentId = Convert.ToInt32(cellRow["Incident_ID"]);
+            disciplinaryIncident.incidentDescription = Convert.ToString(cellRow["incident_description"]);
+            disciplinaryIncident.date = Convert.ToString(cellRow["Date"]);
+            return disciplinaryIncident;
+
+
         }
     }
 }

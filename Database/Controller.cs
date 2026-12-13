@@ -201,11 +201,7 @@ namespace Checkpoint_19_Database.Database
 
 
 
-        public DataTable ShowGuard(string staffID)
-        {
-            string query = "SELECT * FROM Staff, Guard WHERE Staff.ID = Guard.ID AND Staff.ID = '" + staffID + "';";
-            return dbMan.ExecuteReader(query);
-        }
+     
         public Guard ShowGuard(string guardID)
         {
             string query = "SELECT * FROM Staff, Guard WHERE Staff.ID = Guard.ID AND Staff.ID = '" + guardID + "';";

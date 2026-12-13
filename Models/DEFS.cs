@@ -40,5 +40,61 @@ namespace Checkpoint_19_Database.Models
             request.citizenSSN = Convert.ToInt32(citizenRequest["Citizen_SSN"]);
             return request;
         }
+        public static Cell ConvertCellRowToObject(DataRow cellRow)
+        {
+            Cell cell = new Cell();
+            cell.cellNumber = Convert.ToInt32(cellRow["Cell_Number"]);
+            cell.block = Convert.ToInt32(cellRow["Block"]);
+            cell.floor = Convert.ToInt32(cellRow["Floor"]);
+
+            return cell;
+        }
+        public static Citizen ConvertCitizenRowToObject(DataRow cellRow)
+        {
+            Citizen citizen=new Citizen();
+            citizen.ssn = Convert.ToInt32(cellRow["SSN"]);
+            citizen.firstName = Convert.ToString(cellRow["First_Name"]);
+            citizen.middleName = Convert.ToString(cellRow["Middle_Name"]);
+            citizen.lastName = Convert.ToString(cellRow["Last_Name"]);
+            return citizen;
+           
+        }
+        public static Staff ConvertStaffRowToObject(DataRow cellRow)
+        {
+            Staff staff = new Staff();
+            staff.id = Convert.ToInt32(cellRow["ID"]);
+            staff.ssn = Convert.ToInt32(cellRow["SSN"]);
+            staff.firstName = Convert.ToString(cellRow["First_Name"]);
+            staff.middleName = Convert.ToString(cellRow["Middle_Name"]);
+            staff.lastName = Convert.ToString(cellRow["Last_Name"]);
+            staff.wage = Convert.ToDouble(cellRow["Wage"]);
+            return staff;
+
+        }
+        public static Guard ConvertGuardRowToObject(DataRow cellRow)
+        {
+
+
+            Guard guard = new Guard();
+            guard.id = Convert.ToInt32(cellRow["ID"]);
+            guard.ssn = Convert.ToInt32(cellRow["SSN"]);
+            guard.firstName = Convert.ToString(cellRow["First_Name"]);
+            guard.middleName = Convert.ToString(cellRow["Middle_Name"]);
+            guard.lastName = Convert.ToString(cellRow["Last_Name"]);
+            guard.wage = Convert.ToDouble(cellRow["Wage"]);
+            guard.assignedCell = Convert.ToInt32(cellRow["Cell_Number"]);
+            return guard;
+        }
+
+        public static DisciplinaryIncident ConvertDisciplinaryIncidenRowToObject(DataRow cellRow)
+        {
+            DisciplinaryIncident disciplinaryIncident = new DisciplinaryIncident();
+            disciplinaryIncident.incidentId = Convert.ToInt32(cellRow["Incident_ID"]);
+            disciplinaryIncident.incidentDescription = Convert.ToString(cellRow["incident_description"]);
+            disciplinaryIncident.date = Convert.ToString(cellRow["Date"]);
+            return disciplinaryIncident;
+
+
+        }
     }
 }

@@ -104,7 +104,11 @@ namespace Checkpoint_19_Database.Database
                 dbMan.ExecuteNonQuery(query);
             }
         }
-        public DataTable GetCitizenRequests(string statusFilter)
+
+
+        // here
+
+        public DataTable GetCitizenRequests(string statusFilter) // used in admianstration
         {
             string query;
             if (statusFilter == "All Requests")
@@ -119,11 +123,134 @@ namespace Checkpoint_19_Database.Database
             return dbMan.ExecuteReader(query);
         }
 
-        public int UpdateRequestStatus(int requestID, string decision)
+        public int UpdateRequestStatus(int requestID, string decision)  // upadte status used in adminstartion
         {
             string query = "UPDATE CitizenRequests SET Status = '" + decision + "' WHERE Request_ID = " + requestID + ";";
             Console.WriteLine(requestID);
             return dbMan.ExecuteNonQuery(query);
         }
+
+        public bool InductInmate(string Inmate_ID, int SSID, string First_Name, string Middle_Initial, string Last_Name, string Crime, string Admission_Date, string Release_Date, int Cell) // insert inmate
+        {
+            string query = "INSERT INTO Inmates (ID, SSID, First_name, Middle_name, Last_name, Admission_date, Release_date, Cell_Number) VALUES ('" + Inmate_ID + "', " + SSID + ", '" + First_Name + "', '" + Middle_Initial + "', '" + Last_Name + "', '" + Admission_Date + "', '" + Release_Date + "', " + Cell + ");";
+            int result = dbMan.ExecuteNonQuery(query);
+
+            if (result == 0)
+            {
+                return false;
+            }
+
+          
+                string crimeQuery = "INSERT INTO Crime (InmateID, Crime_discription, Date) VALUES ('" + Inmate_ID + "', '" + Crime + "', '" + Admission_Date + "');";
+                dbMan.ExecuteNonQuery(crimeQuery);
+            
+            return true;
+        }
+        public bool InductGuard(string Staff_ID, int SSID, string First_Name, string Middle_Initial, string Last_Name, double Wage, int Cell) // insert guard
+        {
+            string staffQuery = "INSERT INTO Staff (ID, SSN, First_name, Middle_name, Last_name, Wage) VALUES ('" + Staff_ID + "', " + SSID + ", '" + First_Name + "', '" + Middle_Initial + "', '" + Last_Name + "', " + Wage + ");";
+            int result = dbMan.ExecuteNonQuery(staffQuery);
+
+            if (result == 0)
+            {
+                return false;
+            }
+
+            string guardquery = "INSERT INTO Guard (ID, Cell_Number) VALUES ('" + Staff_ID + "', " + Cell + ");";
+            dbMan.ExecuteNonQuery(guardquery);
+
+            return true;
+        }
+        public bool InsertRequest(int Citizen_SSN, string First_Name, string Middle_Initial, string Last_Name, string Inmate_ID, string Visit_Date, string Request_Details) // insert request
+        {
+            string citizenQuery = "INSERT INTO Citizen (SSN, First_name, Middle_name, Last_name) VALUES (" + Citizen_SSN + ", '" + First_Name + "', '" + Middle_Initial + "', '" + Last_Name + "');";
+            dbMan.ExecuteNonQuery(citizenQuery);
+
+            string query = "INSERT INTO CitizenRequests (Status, Request_detials, Citizen_SSN) VALUES ('Pending', '" + Request_Details + " - " + Visit_Date + "', " + Citizen_SSN + ");";
+            int result = dbMan.ExecuteNonQuery(query);
+
+            if (result == 0)
+            {
+                return false;
+            }
+
+           
+                string addquery = "INSERT INTO Request_to (Request_ID, ID) VALUES (IDENT_CURRENT('CitizenRequests'), '" + Inmate_ID + "');";
+                dbMan.ExecuteNonQuery(addquery);
+            // we didn't use ident current in our course ,but it gets the last add id so we dont have to make a select query to get it than using it in the addquery
+            
+
+            return true;
+        }
+
+
+
+        public DataTable Getallcells() //gets all cells
+        {
+            string query = "SELECT * FROM Cell;";
+            return dbMan.ExecuteReader(query);
+        }
+        public DataTable GetallGuards() // gets all guards
+        {
+            string query = "SELECT * FROM Staff, Guard WHERE Staff.ID = Guard.ID;";
+            return dbMan.ExecuteReader(query);
+        }
+        public DataTable GetallStaff()// gets all guards
+        {
+            string query = "SELECT * FROM Staff;";
+            return dbMan.ExecuteReader(query);
+        }
+
+
+
+
+        public bool RemoveInmate(string inmateID) //removes inamte in warden form
+        {
+            string query = "DELETE FROM Inmates WHERE ID = '" + inmateID + "';";
+            int result = dbMan.ExecuteNonQuery(query);
+            return result > 0;
+        }
+        public bool RemoveGuard(int staffID) // removes guard in warder form
+        {
+            dbMan.ExecuteNonQuery("DELETE FROM Guard WHERE ID = '" + staffID + "';");
+            string query = "DELETE FROM Staff WHERE ID = '" + staffID + "';";
+            int result = dbMan.ExecuteNonQuery(query);
+            return result > 0;
+        }
+
+
+
+     
+        public Guard ShowGuard(int guardID) // used in warden
+        {
+            string query = "SELECT * FROM Staff, Guard WHERE Staff.ID = Guard.ID AND Staff.ID = '" + guardID + "';";
+            DataTable guardResult = dbMan.ExecuteReader(query);
+            if (guardResult.Rows.Count == 0) return null;
+            return DEFS.ConvertGuardRowToObject(guardResult.Rows[0]);
+        }
+        public bool UpdateStaffWage(string staffID, float newWage) // update wages useed in warder form
+        {
+            string query = "UPDATE Staff SET Wage = " + newWage + " WHERE ID = '" + staffID + "';";
+            int result = dbMan.ExecuteNonQuery(query);
+            return result > 0;
+        }
+        public Staff ShowStaff(int staffID) // used in wardan
+        {
+            string query = "SELECT * FROM Staff WHERE ID = '" + staffID + "';";
+            DataTable staffResult = dbMan.ExecuteReader(query);
+            if (staffResult.Rows.Count == 0) return null;
+            return DEFS.ConvertStaffRowToObject(staffResult.Rows[0]);
+        }
+       
+       public DataTable GetStatuses()
+        {
+            string query = "SELECT DISTINCT Status FROM CitizenRequests;";
+            return dbMan.ExecuteReader(query);
+        }
+
+
+
     }
-}
+    }
+   
+   

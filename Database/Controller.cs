@@ -152,9 +152,14 @@ namespace Checkpoint_19_Database.Database
             string query = "SELECT * FROM Cell;";
             return dbMan.ExecuteReader(query);
         }
-        public DataTable GetAllGuards() // gets all guards
+        public DataTable GetallGuards() // gets all guards
         {
             string query = "SELECT * FROM Staff, Guard WHERE Staff.ID = Guard.ID;";
+            return dbMan.ExecuteReader(query);
+        }
+        public DataTable GetallStaff()// gets all guards
+        {
+            string query = "SELECT * FROM Staff;";
             return dbMan.ExecuteReader(query);
         }
 
@@ -201,13 +206,27 @@ namespace Checkpoint_19_Database.Database
             string query = "SELECT * FROM Staff, Guard WHERE Staff.ID = Guard.ID AND Staff.ID = '" + staffID + "';";
             return dbMan.ExecuteReader(query);
         }
-        public Guard ShowGuard(string staffID)
+        public Guard ShowGuard(string guardID)
         {
-            string query = "SELECT * FROM Staff, Guard WHERE Staff.ID = Guard.ID AND Staff.ID = '" + staffID + "';";
+            string query = "SELECT * FROM Staff, Guard WHERE Staff.ID = Guard.ID AND Staff.ID = '" + guardID + "';";
             DataTable guardResult = dbMan.ExecuteReader(query);
             if (guardResult.Rows.Count == 0) return null;
             return DEFS.ConvertGuardRowToObject(guardResult.Rows[0]);
         }
+        public bool UpdateStaffWage(string staffID, double newWage) // update wages useed in warder form
+        {
+            string query = "UPDATE Staff SET Wage = " + newWage + " WHERE ID = '" + staffID + "';";
+            int result = dbMan.ExecuteNonQuery(query);
+            return result > 0;
+        }
+        public Staff ShowStaff(string staffID)
+        {
+            string query = "SELECT * FROM Staff WHERE ID = '" + staffID + "';";
+            DataTable staffResult = dbMan.ExecuteReader(query);
+            if (staffResult.Rows.Count == 0) return null;
+            return DEFS.ConvertStaffRowToObject(staffResult.Rows[0]);
+        }
+
 
 
     }

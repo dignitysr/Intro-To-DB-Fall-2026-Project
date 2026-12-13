@@ -10,7 +10,12 @@ namespace Checkpoint_19_Database.Pages
     {
 
         public DBController dbController;
+        public List<Inmate> inmates { get; set; } = [];
+        [BindProperty] public string SelectedInmateId { get; set; }
+        public List<Cell> cells { get; set; } = [];
+        [BindProperty] public int Cell { get; set; }
         public List<CitizenRequest> citizenRequests = [];
+        [BindProperty] public string StatusFilter { get; set; } = "All Requests";
         public void OnGet()
         {
         }
@@ -24,11 +29,55 @@ namespace Checkpoint_19_Database.Pages
                 CitizenRequest citizenRequest = DEFS.ConvertCitizenRequestRowToObject(citizenRequestRow);
                 citizenRequests.Add(citizenRequest);
             }
+            DataTable CellList = dbController.Getallcells();
+            foreach (DataRow cellRow in CellList.Rows)
+            {
+                Cell cell = DEFS.ConvertCellRowToObject(cellRow);
+                cells.Add(cell);
+            }
+            DataTable inmatesList = dbController.GetAllInmates();
+            foreach (DataRow inmateRow in inmatesList.Rows)
+            {
+                Inmate inmate = DEFS.ConvertInmateRowToObject(inmateRow);
+                inmates.Add(inmate);
+            }
         }
 
         public void OnPostApprove(int requestID)
         {
             dbController.UpdateRequestStatus(requestID, "Approved");
+        }
+        public void OnPostDeny(int requestID)
+        {
+            dbController.UpdateRequestStatus(requestID, "Denied");
+        }
+        public void OnPostMoveInmate()
+        {
+            dbController.MoveInmate(SelectedInmateId, Cell);
+        }
+        public void OnPostGetCitizenRequests()
+        {
+            citizenRequests.Clear();
+            DataTable citizenRequestList;
+
+            if (string.IsNullOrEmpty(StatusFilter) || StatusFilter == "All" || StatusFilter == "All Requests")
+            {
+                citizenRequestList = dbController.GetCitizenRequests("All Requests");
+            }
+            else
+            {
+                citizenRequestList = dbController.GetCitizenRequests(StatusFilter);
+            }
+
+            foreach (DataRow citizenRequestRow in citizenRequestList.Rows)
+            {
+                CitizenRequest citizenRequest = DEFS.ConvertCitizenRequestRowToObject(citizenRequestRow);
+                citizenRequests.Add(citizenRequest);
+            }
+        }
+        public void OnPostGenerateReports()
+        {
+            // Implementation for generating reports
         }
     }
 }

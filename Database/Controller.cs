@@ -144,16 +144,72 @@ namespace Checkpoint_19_Database.Database
 
             return true;
         }
+
+
+
         public DataTable Getallcells() //gets all cells
         {
             string query = "SELECT * FROM Cell;";
             return dbMan.ExecuteReader(query);
         }
-        public DataTable GetInmatedetails(string inmate_ID)
+        public DataTable GetAllGuards() // gets all guards
         {
-            string query = "SELECT i.ID, i.SSID, CONCAT(i.First_name, ' ', i.Middle_name, ' ', i.Last_name) AS FullName, c.Crime_discription AS Crime, i.Admission_date, i.Release_date, i.Cell_Number FROM Inmates i LEFT JOIN Crime c ON i.ID = c.InmateID WHERE i.ID = '" + inmate_ID + "';";
+            string query = "SELECT * FROM Staff, Guard WHERE Staff.ID = Guard.ID;";
             return dbMan.ExecuteReader(query);
         }
+
+
+
+
+        public bool RemoveInmate(string inmateID) //removes inamte in warden form
+        {
+            string query = "DELETE FROM Inmates WHERE ID = '" + inmateID + "';";
+            int result = dbMan.ExecuteNonQuery(query);
+            return result > 0;
+        }
+        public bool RemoveGuard(string staffID) // removes guard in warder form
+        {
+            dbMan.ExecuteNonQuery("DELETE FROM Guard WHERE ID = '" + staffID + "';");
+            string query = "DELETE FROM Staff WHERE ID = '" + staffID + "';";
+            int result = dbMan.ExecuteNonQuery(query);
+            return result > 0;
+        }
+
+
+
+
+
+        public bool InductGuard(string Staff_ID, int SSID, string First_Name, string Middle_Initial, string Last_Name, double Wage, int Cell) // isnert guard
+        {
+            string staffQuery = "INSERT INTO Staff (ID, SSN, First_name, Middle_name, Last_name, Wage) VALUES ('" + Staff_ID + "', " + SSID + ", '" + First_Name + "', '" + Middle_Initial + "', '" + Last_Name + "', " + Wage + ");";
+            int result = dbMan.ExecuteNonQuery(staffQuery);
+
+            if (result == 0)
+            {
+                return false;
+            }
+
+            string guardQuery = "INSERT INTO Guard (ID, Cell_Number) VALUES ('" + Staff_ID + "', " + Cell + ");";
+            dbMan.ExecuteNonQuery(guardQuery);
+
+            return true;
+        }
+       
+
+        public DataTable ShowGuard(string staffID)
+        {
+            string query = "SELECT * FROM Staff, Guard WHERE Staff.ID = Guard.ID AND Staff.ID = '" + staffID + "';";
+            return dbMan.ExecuteReader(query);
+        }
+        public Guard ShowGuard(string staffID)
+        {
+            string query = "SELECT * FROM Staff, Guard WHERE Staff.ID = Guard.ID AND Staff.ID = '" + staffID + "';";
+            DataTable guardResult = dbMan.ExecuteReader(query);
+            if (guardResult.Rows.Count == 0) return null;
+            return DEFS.ConvertGuardRowToObject(guardResult.Rows[0]);
+        }
+
+
     }
     }
    

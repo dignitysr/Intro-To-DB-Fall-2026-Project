@@ -74,6 +74,16 @@ namespace Checkpoint_19_Database.Pages
         }
         public void OnPostInductInmate()
         {
+            if (string.IsNullOrWhiteSpace(First_Name) || !First_Name.All(char.IsLetter))
+            {
+                ErrorMessage = "First name must contain letters only.";
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(Middle_Initial) || !Middle_Initial.All(char.IsLetter))
+            {
+                ErrorMessage = "First name must contain letters only.";
+                return;
+            }
 
             if (Cell <= 0)
             {
@@ -129,6 +139,21 @@ namespace Checkpoint_19_Database.Pages
         }
         public void OnPostInductGuard()
         {
+            if (string.IsNullOrWhiteSpace(Middle_Initial_G) || !First_Name_G.All(char.IsLetter))
+            {
+                ErrorMessage = "Middle Initial must contain letters only.";
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(First_Name_G) || !First_Name_G.All(char.IsLetter))
+            {
+                ErrorMessage = "First name must contain letters only.";
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(Last_Name_G) || !First_Name_G.All(char.IsLetter))
+            {
+                ErrorMessage = "Las name must contain letters only.";
+                return;
+            }
             if (Staff_ID <= 0)
             {
                 ErrorMessage = "Staff ID must be a positive number.";
@@ -163,7 +188,7 @@ namespace Checkpoint_19_Database.Pages
         {
             if (SelectedGuardId <= 0)
             {
-                ErrorMessage = "Please enter a valid staff ID.";
+                ErrorMessage = "Please enter a valid Staff ID.";
                 return;
             }
             SelectedGuard = dbController.ShowGuard(SelectedGuardId);
@@ -178,7 +203,7 @@ namespace Checkpoint_19_Database.Pages
         {
             if (SelectedGuardId <= 0)
             {
-                ErrorMessage = "Please enter a valid staff ID.";
+                ErrorMessage = "Please enter a valid Staff ID.";
                 return;
             }
             if (!dbController.RemoveGuard(SelectedGuardId))

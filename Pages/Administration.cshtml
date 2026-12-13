@@ -12,28 +12,30 @@
         
 
         <form method="post">
-            <div class="row">
-                <div class="col-md-4 mb-3">
+            <div class="row justify-content-center w-100 mx-0">
+                <div class="col-md-4 mb-3 text-start">
                     <label class="form-label fw-bold">Select Inmate:</label>
-                    <select name="InmateId" class="form-select" required>
-                        <option value="">-- Select Inmate --</option>
-                        </select>
-                </div>
-
-                <div class="col-md-4 mb-3">
-                    <label class="form-label fw-bold">Destination Block:</label>
-                    <select name="TargetBlock" class="form-select" required>
-                        <option value="">-- Select Block --</option>
+                    <select asp-for="SelectedInmateId" class="form-select" required>
+                        <option value="">-- Choose Inmate to View --</option>
+                        @foreach (Inmate inmate in Model.inmates)
+                        {
+                            <option value="@(inmate.inmateID)">@(inmate.firstName + " " + inmate.middleName + " " + inmate.lastName)</option>
+                        }
                     </select>
                 </div>
 
-                <div class="col-md-4 mb-3">
-                    <label class="form-label fw-bold">Destination Cell:</label>
-                    <input type="text" name="TargetCell" class="form-control" required />
+                <div class="col-md-4 mb-3 text-start">
+                    <label class="form-label fw-bold">Cell:</label>
+                    <select asp-for="Cell" class="form-select" required>
+                        <option value="">-- Select Cell --</option>
+                        @foreach (var cell in Model.cells)
+                        {
+                            <option value="@cell.cellNumber">@(cell.cellNumber + " - Block " + cell.block + " (Floor " + cell.floor + ")")</option>
+                        }
+                    </select>
                 </div>
             </div>
-
-            <button type="submit" class="btn btn-primary">Move Inmate</button>
+            <button asp-page-handler="MoveInmate" type="submit" class="btn btn-primary">Move Inmate</button>
         </form>
     </div>
 
@@ -43,7 +45,7 @@
     <div class="card p-4 mb-4 shadow-sm">
         <h2 class="fw-bolder">Statistical Behavior Reports</h2>
         <div>
-            <button type="submit" class="btn btn-primary w-25 mx-auto">Generate</button>
+            <button type="submit" asp-page-handler="GenerateReports" class="btn btn-primary w-25 mx-auto">Generate</button>
         </div>
     </div>
 
@@ -54,11 +56,11 @@
     <div class="card p-4 mb-4 shadow-sm">
         <h2 class="fw-bolder text-center"> Approve or Deny Citizen Requests</h2>
 
-        <form method="get" class="mb-4">
+        <form method="post" class="mb-4">
             <div class="row">
                 <div class="col-md-4">
                     <label class="form-label fw-bold">Filter by Status:</label>
-                    <select name="StatusFilter" class="form-select">
+					<select asp-for="StatusFilter" class="form-select">
                         <option value="Pending">Pending Only</option>
                         <option value="All">All Requests</option>
                         <option value="Approved">Approved</option>
@@ -66,7 +68,7 @@
                     </select>
                 </div>
                 <div class="col-md-2 d-flex align-items-end">
-                    <button type="submit" class="btn btn-secondary w-100">Filter</button>
+                    <button asp-page-handler="GetCitizenRequests" type="submit" class="btn btn-secondary w-100">Filter</button>
                 </div>
             </div>
         </form>

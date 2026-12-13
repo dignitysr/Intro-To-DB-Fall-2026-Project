@@ -281,11 +281,6 @@ namespace Checkpoint_19_Database.Database
             string query = "SELECT * FROM Crime WHERE InmateID = '" + inmateID + "';";
             return dbMan.ExecuteReader(query);
         }
-        public DataTable GetDisciplinaryIncidents(string inmateID) // gets disciplinary incidents for an inmate
-        {
-            string query = "SELECT Disciplinary_incednet.* FROM Disciplinary_incednet, Caused_incident WHERE Disciplinary_incednet.Incident_ID = Caused_incident.Incident_ID AND Caused_incident.ID = '" + inmateID + "';";
-            return dbMan.ExecuteReader(query);
-        }
         public bool MoveInmate(string inmateID, int cellID) // moves inmate to a new cell
         {
             string query = "UPDATE Inmates SET Cell_Number = " + cellID + " WHERE ID = '" + inmateID + "';";

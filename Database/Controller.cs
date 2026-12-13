@@ -247,25 +247,26 @@ namespace Checkpoint_19_Database.Database
             string query = "SELECT DISTINCT Status FROM CitizenRequests;";
             return dbMan.ExecuteReader(query);
         }
+        public bool InsertPackageRequest(int Citizen_SSN, string Inmate_ID, string Delivery_Type, string Package_Contents) // insert package or funds request
+        {
+            string requestDetails = "Delivery Type: " + Delivery_Type + " | Package/Funds: " + Package_Contents + " | For Inmate: " + Inmate_ID;
+            string query = "INSERT INTO CitizenRequests (Status, Request_detials, Citizen_SSN) VALUES ('Pending', '" + requestDetails + "', " + Citizen_SSN + ");";
+            int result = dbMan.ExecuteNonQuery(query);
 
-
+            if (result == 0)
+            {
+                return false;
+            }
+            return true;
+        }
+        public DataTable TrackPackageStatus(int citizenSSN, int requestID) // track by SSN and Request ID
+        {
+            string query = "SELECT CitizenRequests.Request_ID, Inmates.First_name, Inmates.Middle_name, Inmates.Last_name, CitizenRequests.Request_detials, CitizenRequests.Status FROM CitizenRequests, Request_to, Inmates WHERE CitizenRequests.Request_ID = Request_to.Request_ID AND Request_to.ID = Inmates.ID AND CitizenRequests.Citizen_SSN = " + citizenSSN + " AND CitizenRequests.Request_ID = " + requestID + ";";
+            return dbMan.ExecuteReader(query);
+        }
 
     }
     }
-   
-   
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

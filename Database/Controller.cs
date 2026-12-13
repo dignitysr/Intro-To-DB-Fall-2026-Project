@@ -140,12 +140,10 @@ namespace Checkpoint_19_Database.Database
                 return false;
             }
 
-            if (!string.IsNullOrEmpty(Crime))
-            {
+          
                 string crimeQuery = "INSERT INTO Crime (InmateID, Crime_discription, Date) VALUES ('" + Inmate_ID + "', '" + Crime + "', '" + Admission_Date + "');";
                 dbMan.ExecuteNonQuery(crimeQuery);
-            }
-
+            
             return true;
         }
         public bool InductGuard(string Staff_ID, int SSID, string First_Name, string Middle_Initial, string Last_Name, double Wage, int Cell) // isnert guard
@@ -158,8 +156,29 @@ namespace Checkpoint_19_Database.Database
                 return false;
             }
 
-            string guardQuery = "INSERT INTO Guard (ID, Cell_Number) VALUES ('" + Staff_ID + "', " + Cell + ");";
-            dbMan.ExecuteNonQuery(guardQuery);
+            string guardquery = "INSERT INTO Guard (ID, Cell_Number) VALUES ('" + Staff_ID + "', " + Cell + ");";
+            dbMan.ExecuteNonQuery(guardquery);
+
+            return true;
+        }
+        public bool InsertRequest(int Citizen_SSN, string First_Name, string Middle_Initial, string Last_Name, string Inmate_ID, string Visit_Date, string Request_Details) // insert request
+        {
+            string citizenQuery = "INSERT INTO Citizen (SSN, First_name, Middle_name, Last_name) VALUES (" + Citizen_SSN + ", '" + First_Name + "', '" + Middle_Initial + "', '" + Last_Name + "');";
+            dbMan.ExecuteNonQuery(citizenQuery);
+
+            string query = "INSERT INTO CitizenRequests (Status, Request_detials, Citizen_SSN) VALUES ('Pending', '" + Request_Details + " - " + Visit_Date + "', " + Citizen_SSN + ");";
+            int result = dbMan.ExecuteNonQuery(query);
+
+            if (result == 0)
+            {
+                return false;
+            }
+
+           
+                string addquery = "INSERT INTO Request_to (Request_ID, ID) VALUES (IDENT_CURRENT('CitizenRequests'), '" + Inmate_ID + "');";
+                dbMan.ExecuteNonQuery(addquery);
+            // we didn't use ident current in our course ,but it gets the last add id so we dont have to make a select query to get it than using it in the addquery
+            
 
             return true;
         }
@@ -202,7 +221,7 @@ namespace Checkpoint_19_Database.Database
 
 
      
-        public Guard ShowGuard(int guardID)
+        public Guard ShowGuard(int guardID) // used in warden
         {
             string query = "SELECT * FROM Staff, Guard WHERE Staff.ID = Guard.ID AND Staff.ID = '" + guardID + "';";
             DataTable guardResult = dbMan.ExecuteReader(query);
@@ -215,7 +234,7 @@ namespace Checkpoint_19_Database.Database
             int result = dbMan.ExecuteNonQuery(query);
             return result > 0;
         }
-        public Staff ShowStaff(int staffID)
+        public Staff ShowStaff(int staffID) // used in wardan
         {
             string query = "SELECT * FROM Staff WHERE ID = '" + staffID + "';";
             DataTable staffResult = dbMan.ExecuteReader(query);

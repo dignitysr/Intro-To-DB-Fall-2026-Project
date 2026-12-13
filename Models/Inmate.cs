@@ -1,14 +1,24 @@
-﻿namespace Checkpoint_19_Database.Models
+﻿using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel;
+namespace Checkpoint_19_Database.Models
 {
     public class Inmate
     {
-        public string inmateID = "";
-        public int SSID;
-        public string firstName = "";
-        public string middleName = "";
-        public string lastName = "";
-        public string admissionDate = "";
-        public string releaseDate = "";
-        public int cellNumber;
+        [BindProperty]
+        public string inmateID { get; set; } = "";
+        [BindProperty]
+        public int SSID { get; set; }
+        [BindProperty]
+        public string firstName { get; set; } = "";
+        [BindProperty]
+        public string middleName { get; set; } = "";
+        [BindProperty]
+        public string lastName { get; set; } = "";
+        [BindProperty]
+        public string admissionDate { get; set; } = "";
+        [BindProperty]
+        public string releaseDate { get; set; } = "";
+        [BindProperty]
+        public int cellNumber { get; set; }
     }
 }

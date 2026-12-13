@@ -49,5 +49,32 @@ namespace Checkpoint_19_Database.Models
 
             return cell;
         }
+        public static Citizen ConvertCitizenRowToObject(DataRow cellRow)
+        {
+            Citizen citizen=new Citizen();
+            citizen.ssn = Convert.ToInt32(cellRow["SSN"]);
+            citizen.firstName = Convert.ToString(cellRow["First_Name"]);
+            citizen.middleName = Convert.ToString(cellRow["Middle_Name"]);
+            citizen.lastName = Convert.ToString(cellRow["Last_Name"]);
+            return citizen;
+           
+        }
+        public static Staff ConvertStaffRowToObject(DataRow cellRow)
+        {
+            Staff staff = new Staff();
+            staff.id = Convert.ToInt32(cellRow["ID"]);
+            staff.ssn = Convert.ToInt32(cellRow["SSN"]);
+            staff.firstName = Convert.ToString(cellRow["First_Name"]);
+            staff.middleName = Convert.ToString(cellRow["Middle_Name"]);
+            staff.lastName = Convert.ToString(cellRow["Last_Name"]);
+            staff.wage = Convert.ToDouble(cellRow["Wage"]);
+            return staff;
+
+        }
+        public static Guard ConvertGuardRowToObject(DataRow cellRow)
+        {
+
+            return (Guard)ConvertStaffRowToObject(cellRow);
+        }
     }
 }

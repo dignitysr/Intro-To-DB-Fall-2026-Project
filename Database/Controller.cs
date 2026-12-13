@@ -148,8 +148,8 @@ namespace Checkpoint_19_Database.Database
         }
         public bool InductGuard(int Staff_ID, int SSID, string First_Name, string Middle_Initial, string Last_Name, double Wage, int Cell) // insert guard
         {
-            string staffQuery = "INSERT INTO Staff (ID, SSN, First_name, Middle_name, Last_name, Wage) VALUES ('" + Staff_ID + "', " + SSID + ", '" + First_Name + "', '" + Middle_Initial + "', '" + Last_Name + "', " + Wage + ");";
-            int result = dbMan.ExecuteNonQuery(staffQuery);
+            string staffquery = "INSERT INTO Staff (ID, SSN, First_name, Middle_name, Last_name, Wage) VALUES ('" + Staff_ID + "', " + SSID + ", '" + First_Name + "', '" + Middle_Initial + "', '" + Last_Name + "', " + Wage + ");";
+            int result = dbMan.ExecuteNonQuery(staffquery);
 
             if (result == 0)
             {
@@ -264,57 +264,63 @@ namespace Checkpoint_19_Database.Database
             string query = "SELECT CitizenRequests.Request_ID, Inmates.First_name, Inmates.Middle_name, Inmates.Last_name, CitizenRequests.Request_detials, CitizenRequests.Status FROM CitizenRequests, Request_to, Inmates WHERE CitizenRequests.Request_ID = Request_to.Request_ID AND Request_to.ID = Inmates.ID AND CitizenRequests.Citizen_SSN = " + citizenSSN + " AND CitizenRequests.Request_ID = " + requestID + ";";
             return dbMan.ExecuteReader(query);
         }
+        public CitizenRequest packagetrack(int citizenSSN, int requestID)
+        {
+            string query = "SELECT CitizenRequests.*, Inmates.First_name, Inmates.Middle_name, Inmates.Last_name FROM CitizenRequests, Request_to, Inmates WHERE CitizenRequests.Request_ID = Request_to.Request_ID AND Request_to.ID = Inmates.ID AND CitizenRequests.Citizen_SSN = " + citizenSSN + " AND CitizenRequests.Request_ID = " + requestID + ";";
+            DataTable result = dbMan.ExecuteReader(query);
+            if (result == null || result.Rows.Count == 0) return null;
+            return DEFS.ConvertCitizenRequestRowToObject(result.Rows[0]);
+        }
+        public DataTable GetDisciplinaryIncidents(string inmateID) // gets disciplinary incidents for an inmate
+        {
+            string query = "SELECT Disciplinary_incednet.* FROM Disciplinary_incednet, Caused_incident WHERE Disciplinary_incednet.Incident_ID = Caused_incident.Incident_ID AND Caused_incident.ID = '" + inmateID + "';";
+            return dbMan.ExecuteReader(query);
+        }
+        public DataTable GetCrime(string inmateID) // gets crime for an inmate used in citizan
+        {
+            string query = "SELECT * FROM Crime WHERE InmateID = '" + inmateID + "';";
+            return dbMan.ExecuteReader(query);
+        }
+        public bool MoveInmate(string inmateID, int cellID) // moves inmate to a new cell
+        {
+            string query = "UPDATE Inmates SET Cell_Number = " + cellID + " WHERE ID = '" + inmateID + "';";
+            int result = dbMan.ExecuteNonQuery(query);
+            return result > 0;
+        }
+        public Cell GetCell(int cellNumber) // gets cell by cell number
+        {
+            string query = "SELECT * FROM Cell WHERE Cell_Number = " + cellNumber + ";";
+            DataTable cellResult = dbMan.ExecuteReader(query);
+            if (cellResult == null || cellResult.Rows.Count == 0) return null;
+            return DEFS.ConvertCellRowToObject(cellResult.Rows[0]);
+        }
+        public bool RecordDisciplinaryIncident(string incidentID, string inmateID, string incidentDescription, string incidentDate) // record disciplinary incident
+        {
+            string incidentQuery = "INSERT INTO Disciplinary_incednet (Incident_ID, incident_discription, Date) VALUES ('" + incidentID + "', '" + incidentDescription + "', '" + incidentDate + "');";
+            int result = dbMan.ExecuteNonQuery(incidentQuery);
+
+            if (result == 0)
+            {
+                return false;
+            }
+
+            string linkQuery = "INSERT INTO Caused_incident (ID, Incident_ID) VALUES ('" + inmateID + "', '" + incidentID + "');";
+            dbMan.ExecuteNonQuery(linkQuery);
+
+            return true;
+        }
+        public bool AddHeadcountLog(string guardID, int count, string date) // insert daily headcount log used in gaurd
+        {
+            string query = "INSERT INTO Headcout_log (ID, count, Date) VALUES ('" + guardID + "', " + count + ", '" + date + "');";
+            int result = dbMan.ExecuteNonQuery(query);
+            return result > 0;
+        }
+        public DataTable GetHeadcountLogs() // get headcount logs with guard name  and order them in descending order according to date
+        {
+            string query = "SELECT Headcout_log.ID, Staff.First_name, Staff.Middle_name, Staff.Last_name, Headcout_log.Date, Headcout_log.count FROM Headcout_log, Staff WHERE Headcout_log.ID = Staff.ID ORDER BY Headcout_log.Date DESC;";
+            return dbMan.ExecuteReader(query);
+        }
 
     }
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// basel write

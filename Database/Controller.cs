@@ -292,6 +292,13 @@ namespace Checkpoint_19_Database.Database
             int result = dbMan.ExecuteNonQuery(query);
             return result > 0;
         }
+        public Cell GetCell(int cellNumber) // gets cell by cell number
+        {
+            string query = "SELECT * FROM Cell WHERE Cell_Number = " + cellNumber + ";";
+            DataTable cellResult = dbMan.ExecuteReader(query);
+            if (cellResult == null || cellResult.Rows.Count == 0) return null;
+            return DEFS.ConvertCellRowToObject(cellResult.Rows[0]);
+        }
 
     }
     }

@@ -210,7 +210,7 @@ namespace Checkpoint_19_Database.Database
             int result = dbMan.ExecuteNonQuery(query);
             return result > 0;
         }
-        public bool RemoveGuard(string staffID) // removes guard in warder form
+        public bool RemoveGuard(int staffID) // removes guard in warder form
         {
             dbMan.ExecuteNonQuery("DELETE FROM Guard WHERE ID = '" + staffID + "';");
             string query = "DELETE FROM Staff WHERE ID = '" + staffID + "';";

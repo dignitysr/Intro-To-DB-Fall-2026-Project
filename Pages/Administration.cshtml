@@ -17,7 +17,7 @@
                     <label class="form-label fw-bold">Select Inmate:</label>
                     <select name="InmateId" class="form-select" required>
                         <option value="">-- Select Inmate --</option>
-                    </select>
+                        </select>
                 </div>
 
                 <div class="col-md-4 mb-3">
@@ -75,24 +75,26 @@
             <thead class="table-dark">
                 <tr>
                     <th>Request ID</th>
-                    <th>Citizen Name</th>
-                    <th>Inmate Name</th>
+                    <th>Request Status</th>
+                    <th>Request Description</th>
                     <th>Decision</th>
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td>
-                        <form method="post" class="d-inline">
-                            <input type="hidden" name="RequestId" value="" />
-                            <button type="submit" name="Decision" value="Approved" class="btn btn-success btn-sm">Approve</button>
-                            <button type="submit" name="Decision" value="Denied" class="btn btn-danger btn-sm">Deny</button>
-                        </form>
-                    </td>
-                </tr>
+                @foreach(CitizenRequest request in Model.citizenRequests)
+                {
+                    <tr>
+                        <td>@(request.requestID)</td>
+                        <td>@(request.status)</td>
+                        <td>@(request.requestDetails)</td>
+                        <td>
+                            <form method="post" class="d-inline">
+                                <button type="submit" asp-page-handler="Approve" asp-route-requestID="@(request.requestID)" name="Decision" value="Approved" class="btn btn-success btn-sm">Approve</button>
+                                <button type="submit" asp-page-handler="Deny" asp-route-requestID="@(request.requestID)" name="Decision" value="Denied" class="btn btn-danger btn-sm">Deny</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
             </tbody>
         </table>
     </div>

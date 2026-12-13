@@ -30,5 +30,15 @@ namespace Checkpoint_19_Database.Models
             foreach (DataRow illness in illnesses.Rows) medicalLog.chronicIllnesses.Add(Convert.ToString(illness["Chronic_Illness"]));
             return medicalLog;
         }
+
+        public static CitizenRequest ConvertCitizenRequestRowToObject(DataRow citizenRequest)
+        {
+            CitizenRequest request = new CitizenRequest();
+            request.requestID = Convert.ToInt32(citizenRequest["Request_ID"]);
+            request.status = Convert.ToString(citizenRequest["Status"]);
+            request.requestDetails = Convert.ToString(citizenRequest["Request_detials"]);
+            request.citizenSSN = Convert.ToInt32(citizenRequest["Citizen_SSN"]);
+            return request;
+        }
     }
 }

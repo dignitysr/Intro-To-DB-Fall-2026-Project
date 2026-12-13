@@ -1,6 +1,7 @@
 ﻿using Checkpoint_19_Database.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Collections.Specialized;
 using System.Data;
 using System.Security;
 
@@ -102,6 +103,27 @@ namespace Checkpoint_19_Database.Database
                 query = "INSERT INTO ChronicIllnesses VALUES ('" + medicalLog.inmateID + "', '" + illness + "');";
                 dbMan.ExecuteNonQuery(query);
             }
+        }
+        public DataTable GetCitizenRequests(string statusFilter)
+        {
+            string query;
+            if (statusFilter == "All Requests")
+            {
+                query = "SELECT * FROM CitizenRequests;";
+            }
+            else
+            {
+                query = "SELECT * FROM CitizenRequests WHERE Status = '" + statusFilter + "';";
+            }
+
+            return dbMan.ExecuteReader(query);
+        }
+
+        public int UpdateRequestStatus(int requestID, string decision)
+        {
+            string query = "UPDATE CitizenRequests SET Status = '" + decision + "' WHERE Request_ID = " + requestID + ";";
+            Console.WriteLine(requestID);
+            return dbMan.ExecuteNonQuery(query);
         }
     }
 }

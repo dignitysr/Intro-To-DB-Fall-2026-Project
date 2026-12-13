@@ -10,7 +10,9 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace Checkpoint_19_Database.Pages
 {
     public class WardenModel : PageModel
+
     {
+        [BindProperty] public string ErrorMessage { get; set; }
         [BindProperty] public string Inmate_ID { get; set; }
         [BindProperty] public int SSID { get; set; }
         [BindProperty] public string First_Name { get; set; }
@@ -25,7 +27,7 @@ namespace Checkpoint_19_Database.Pages
         [BindProperty] public string SelectedInmateId { get; set; }
         public Inmate SelectedInmate;
         public DBController dbController;
-        [BindProperty] public string Staff_ID   { get; set; }
+        [BindProperty] public int Staff_ID   { get; set; }
         [BindProperty] public int SSID_G { get; set; }
         [BindProperty] public string First_Name_G{ get; set; }
         [BindProperty] public string Middle_Initial_G { get; set; }
@@ -72,38 +74,138 @@ namespace Checkpoint_19_Database.Pages
         }
         public void OnPostInductInmate()
         {
-           dbController.InductInmate(Inmate_ID, SSID, First_Name, Middle_Initial, Last_Name, Crime, Admission_Date, Release_Date, Cell);
+
+            if (Cell <= 0)
+            {
+                ErrorMessage = "Please enter a valid cell number.";
+                return;
+
+            }
+            if (SSID_G <= 0)
+            {
+                ErrorMessage = "Please enter a valid SSID_G number.";
+                return;
+            }
+
+            if (!DateTime.TryParse(Admission_Date, out DateTime admission))
+            {
+                ErrorMessage = "Please enter a valid admission date.";
+                return;
+            }
+
+            if (!DateTime.TryParse(Release_Date, out DateTime release))
+            {
+                ErrorMessage = "Please enter a valid release date.";
+                return;
+            }
+
+            if (admission >= release)
+            {
+                ErrorMessage = "Admission date must be before the release date.";
+                return;
+            }
+            if(!dbController.InductInmate(Inmate_ID, SSID, First_Name, Middle_Initial, Last_Name, Crime, Admission_Date, Release_Date, Cell))
+            {
+                ErrorMessage = "Couldn't induct inmate";
+                return;
+            }
             Console.WriteLine(Cell);
         }
         public void OnPostGetInmate()
         {
            SelectedInmate= dbController.GetInmate(SelectedInmateId);
+            if (SelectedInmate == null)
+            {
+                ErrorMessage = "No guard found with that ID.";
+                return;
+            }
         }
         public void OnPostRemoveInmate()
         {
-            dbController.RemoveInmate(SelectedInmateId);
+           if (!dbController.RemoveInmate(SelectedInmateId)){
+                ErrorMessage = "Removing inmate failed";
+                return;
+            }
         }
         public void OnPostInductGuard()
         {
-            dbController.InductGuard(Staff_ID, SSID_G, First_Name_G, Middle_Initial_G, Last_Name_G, Wage, Assigned_Cell);
+            if (Staff_ID <= 0)
+            {
+                ErrorMessage = "Staff ID must be a positive number.";
+                return;
+            }
+            if (SSID_G <= 0)
+            {
+                ErrorMessage = "Staff ID must be a positive number.";
+                return;
+            }
+
+            if (Wage <= 0)
+            {
+                ErrorMessage = "Wage must be greater than 0.";
+                return;
+            }
+
+            if (Assigned_Cell <= 0)
+            {
+                ErrorMessage = "Please enter a valid cell number.";
+                return;
+            }
+
+            if (! dbController.InductGuard(Staff_ID, SSID_G, First_Name_G, Middle_Initial_G, Last_Name_G, Wage, Assigned_Cell))
+            {
+                ErrorMessage = "Couldn't induct guard";
+                return;
+            }
             Console.WriteLine(Assigned_Cell);
         }
         public void OnPostShowGuard()
         {
+            if (SelectedGuardId <= 0)
+            {
+                ErrorMessage = "Please enter a valid staff ID.";
+                return;
+            }
             SelectedGuard = dbController.ShowGuard(SelectedGuardId);
+            if (SelectedGuard == null)
+            {
+                ErrorMessage = "No guard found with that ID.";
+                return;
+            }
         }
         public void OnPostRemoveGuard()
+
         {
-           dbController.RemoveGuard(SelectedGuardId);
+            if (SelectedGuardId <= 0)
+            {
+                ErrorMessage = "Please enter a valid staff ID.";
+                return;
+            }
+            if (!dbController.RemoveGuard(SelectedGuardId))
+            {
+                ErrorMessage = "Removing guard failed";
+                return;
+            }
         }
         public void OnPostUpdateStaffWage()
 
         {
+            if (SelectedGuardId <= 0)
+            {
+                ErrorMessage = "Please enter a valid staff ID.";
+                return;
+            }
             if (new_Wage <= 0)
             {
-                ModelState.AddModelError("new_Wage", "Wage must be greater than 0.");
+                ErrorMessage = "Wage must be greater than 0.";
+                return; 
             }
-            dbController.UpdateStaffWage(SelectedstaffId, new_Wage);
+
+            if(!dbController.UpdateStaffWage(SelectedstaffId, new_Wage))
+            {
+                ErrorMessage = "updating staff wage failed";
+                return;
+            }
         }
     }
 }

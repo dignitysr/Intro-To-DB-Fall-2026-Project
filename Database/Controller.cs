@@ -148,7 +148,7 @@ namespace Checkpoint_19_Database.Database
         }
         public bool InductGuard(string Staff_ID, int SSID, string First_Name, string Middle_Initial, string Last_Name, double Wage, int Cell) // isnert guard
         {
-            string staffQuery = "INSERT INTO Staff (ID, SSN, First_name, Middle_name, Last_name, Wage) VALUES ('" + Staff_ID + "', " + SSID + ", '" + First_Name + "', '" + Middle_Initial + "', '" + Last_Name + "', " + Wage +"',"+ Cell+");";
+            string staffQuery = "INSERT INTO Staff (ID, SSN, First_name, Middle_name, Last_name, Wage) VALUES ('" + Staff_ID + "', " + SSID + ", '" + First_Name + "', '" + Middle_Initial + "', '" + Last_Name + "', " + Wage +"',"+ Cell+"');";
             int result = dbMan.ExecuteNonQuery(staffQuery);
 
             if (result == 0)

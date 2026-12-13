@@ -103,5 +103,16 @@ namespace Checkpoint_19_Database.Models
             return cellForm;
         }
 
+        public static PackageStatus ConvertPackageStatusRowToObject(DataRow cellRow)
+        {
+            PackageStatus packageStatus = new PackageStatus();
+            packageStatus.requestID = Convert.ToInt32(cellRow["Request_ID"]);
+            packageStatus.inmateName = Convert.ToString(cellRow["First_name"]) + " " + Convert.ToString(cellRow["Middle_name"]) + " " + Convert.ToString(cellRow["Last_name"]);
+            packageStatus.details = Convert.ToString(cellRow["Request_detials"]);
+            packageStatus.status = Convert.ToString(cellRow["Status"]);
+            return packageStatus;
+
+        }
+
     }
 }

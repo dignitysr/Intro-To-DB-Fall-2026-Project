@@ -259,10 +259,12 @@ namespace Checkpoint_19_Database.Database
             }
             return true;
         }
-        public DataTable TrackPackageStatus(int citizenSSN, int requestID) // track by SSN and Request ID
+        public PackageStatus TrackPackageStatus(int citizenSSN, int requestID) // track by SSN and Request ID
         {
-            string query = "SELECT CitizenRequests.Request_ID, Inmates.First_name, Inmates.Middle_name, Inmates.Last_name, CitizenRequests.Request_detials, CitizenRequests.Status FROM CitizenRequests, Request_to, Inmates WHERE CitizenRequests.Request_ID = Request_to.Request_ID AND Request_to.ID = Inmates.ID AND CitizenRequests.Citizen_SSN = " + citizenSSN + " AND CitizenRequests.Request_ID = " + requestID + ";";
-            return dbMan.ExecuteReader(query);
+            string query = "SELECT CitizenRequests.*, Inmates.First_name, Inmates.Middle_name, Inmates.Last_name FROM CitizenRequests, Request_to, Inmates WHERE CitizenRequests.Request_ID = Request_to.Request_ID AND Request_to.ID = Inmates.ID AND CitizenRequests.Citizen_SSN = " + citizenSSN + " AND CitizenRequests.Request_ID = " + requestID + ";";
+            DataTable result = dbMan.ExecuteReader(query);
+            if (result == null || result.Rows.Count == 0) return null;
+            return DEFS.ConvertPackageStatusRowToObject(result.Rows[0]);
         }
         public CitizenRequest packagetrack(int citizenSSN, int requestID)
         {

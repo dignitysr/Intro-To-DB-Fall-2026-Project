@@ -1,6 +1,6 @@
 ﻿@page
+@model Checkpoint_19_Database.Pages.CitizensModel
 @{
-    ViewData["Title"] = "Citizens";
 }
 
 <div class="container mt-4">
@@ -14,18 +14,21 @@
         <h3 class="mb-2">1. Search Inmates</h3>
         <p class="text-muted">Select an inmate from the combo box to view their details.</p>
 
-        <form method="get" class="mb-3">
+        <form method="post" class="mb-3">
             <div class="row">
                 <div class="col-md-10 mb-2">
                     <label class="form-label fw-bold">Select Inmate (Name):</label>
-                    <select name="SelectedInmateId" class="form-select">
+                    <select asp-for="SelectedInmateId" class="form-select">
                         <option value="">-- Select Inmate --</option>
-                        <!-- PHASE 2: Populate with all Inmates from database -->
+                        @foreach (Inmate inmate in Model.inmates)
+                        {
+                            <option value="@(inmate.inmateID)">@(inmate.firstName + " " + inmate.middleName + " " + inmate.lastName)</option>
+                        }
                     </select>
                 </div>
 
                 <div class="col-md-2 mb-2 d-flex align-items-end">
-                    <button type="submit" name="ActionType" value="SearchInmates" class="btn btn-primary w-100">Show</button>
+                    <button type="submit" name="ActionType" value="SearchInmates" asp-page-handler="SearchInmate" class="btn btn-primary w-100">Show</button>
                 </div>
             </div>
         </form>
@@ -38,11 +41,27 @@
                     <th>Crime</th>
                     <th>Admission Date</th>
                     <th>Release Date</th>
-                    <th>Cell (Block / Floor / No)</th>
+                    <th>Cell</th>
                 </tr>
             </thead>
             <tbody>
-                <!-- PHASE 2: Populate matching row from Inmates and Cell -->
+                @if (Model.SelectedInmate != null) {
+                <td>@(Model.SelectedInmate.inmateID)</td>
+                <td>@(Model.SelectedInmate.firstName + " " + Model.SelectedInmate.middleName + " " + Model.SelectedInmate.lastName)</td>
+                <td>
+                    <ul>
+                        @foreach (string crime in Model.crimes)
+                        {
+                            <li>
+                                <span>@crime</span>
+                            </li>
+                        }
+                    </ul>
+                </td>
+                <td>@(Model.SelectedInmate.admissionDate)</td>
+                <td>@(Model.SelectedInmate.releaseDate)</td>
+                <td>@(Model.GetCellFormatted(Model.SelectedInmate.cellNumber))</td>
+                }
             </tbody>
         </table>
     </div>
@@ -55,44 +74,47 @@
             <div class="row">
                 <div class="col-md-3 mb-3">
                     <label class="form-label fw-bold">Citizen SSN:</label>
-                    <input type="text" name="CitizenSSN" class="form-control" required />
+                    <input type="text" name="CitizenSSN" asp-for="citizenSSN" class="form-control" required />
                 </div>
 
                 <div class="col-md-3 mb-3">
                     <label class="form-label fw-bold">First Name:</label>
-                    <input type="text" name="FirstName" class="form-control" required />
+                    <input type="text" name="FirstName" asp-for="citizenFirstName" class="form-control" required />
                 </div>
 
                 <div class="col-md-3 mb-3">
                     <label class="form-label fw-bold">Middle Initial:</label>
-                    <input type="text" name="MiddleInitial" maxlength="1" class="form-control" />
+                    <input type="text" name="MiddleInitial" asp-for="citizenMiddleName" maxlength="1" class="form-control" />
                 </div>
 
                 <div class="col-md-3 mb-3">
                     <label class="form-label fw-bold">Last Name:</label>
-                    <input type="text" name="LastName" class="form-control" required />
+                    <input type="text" name="LastName" asp-for="citizenLastName" class="form-control" required />
                 </div>
 
                 <div class="col-md-4 mb-3">
                     <label class="form-label fw-bold">Select Inmate:</label>
-                    <select name="InmateId" class="form-select" required>
+                    <select asp-for="selectedInmateVisit" class="form-select" required>
                         <option value="">-- Select Inmate --</option>
-                        <!-- PHASE 2: Populate from Inmates table -->
+                        @foreach (Inmate inmate in Model.inmates)
+                        {
+                            <option value="@(inmate.inmateID)">@(inmate.firstName + " " + inmate.middleName + " " + inmate.lastName)</option>
+                        }
                     </select>
                 </div>
 
                 <div class="col-md-4 mb-3">
                     <label class="form-label fw-bold">Preferred Visit Date:</label>
-                    <input type="date" name="VisitDate" class="form-control" required />
+                    <input type="date" name="VisitDate" asp-for="visitDate" class="form-control" required />
                 </div>
 
                 <div class="col-md-4 mb-3">
-                    <label class="form-label fw-bold">Request Details / Relationship:</label>
-                    <input type="text" name="RequestDetails" class="form-control" required />
+                    <label class="form-label fw-bold">Request Details:</label>
+                    <input type="text" asp-for="visitDetails" class="form-control" required />
                 </div>
             </div>
 
-            <button type="submit" name="ActionType" value="RequestVisitation" class="btn btn-primary">Submit Visitation Request</button>
+            <button type="submit" name="ActionType" value="RequestVisitation" asp-page-handler="AddVisit" class="btn btn-primary">Submit Visitation Request</button>
         </form>
     </div>
 
@@ -105,20 +127,23 @@
             <div class="row">
                 <div class="col-md-3 mb-3">
                     <label class="form-label fw-bold">Citizen SSN:</label>
-                    <input type="text" name="CitizenSSN" class="form-control" required />
+                    <input type="text" asp-for="citizenSSN" class="form-control" required />
                 </div>
 
                 <div class="col-md-3 mb-3">
                     <label class="form-label fw-bold">Select Inmate:</label>
-                    <select name="InmateId" class="form-select" required>
+                    <select asp-for="selectedInmatePackage" class="form-select" required>
                         <option value="">-- Select Inmate --</option>
-                        <!-- PHASE 2: Populate from Inmates table -->
+                        @foreach (Inmate inmate in Model.inmates)
+                        {
+                            <option value="@(inmate.inmateID)">@(inmate.firstName + " " + inmate.middleName + " " + inmate.lastName)</option>
+                        }
                     </select>
                 </div>
 
                 <div class="col-md-3 mb-3">
                     <label class="form-label fw-bold">Delivery Type:</label>
-                    <select name="DeliveryType" class="form-select" required>
+                    <select asp-for="deliveryType" class="form-select" required>
                         <option value="Package">Package</option>
                         <option value="Funds">Funds</option>
                     </select>
@@ -126,33 +151,33 @@
 
                 <div class="col-md-3 mb-3">
                     <label class="form-label fw-bold">Package Contents / Fund Amount:</label>
-                    <input type="text" name="RequestDetails" class="form-control" required />
+                    <input type="text" asp-for="packageContent" class="form-control" required />
                 </div>
             </div>
 
-            <button type="submit" name="ActionType" value="SendPackageOrFunds" class="btn btn-success">Send Package / Funds</button>
+            <button type="submit" name="ActionType" asp-page-handler="SendPackage" value="SendPackageOrFunds" class="btn btn-success">Send Package / Funds</button>
         </form>
     </div>
 
    
     <div class="card p-4 mb-4 shadow-sm">
         <h3 class="mb-2">4. Track Package / Fund Status</h3>
-        <p class="text-muted">Enter your SSN or Request ID to check delivery and approval status.</p>
+        <p class="text-muted">Enter your SSN and Request ID to check delivery and approval status.</p>
 
-        <form method="get" class="mb-3">
+        <form method="post" class="mb-3">
             <div class="row">
                 <div class="col-md-5 mb-2">
                     <label class="form-label fw-bold">Citizen SSN:</label>
-                    <input type="text" name="TrackCitizenSSN" class="form-control" />
+                    <input type="text" asp-for="citizenSSN" class="form-control" />
                 </div>
 
                 <div class="col-md-5 mb-2">
                     <label class="form-label fw-bold">Request / Tracking ID:</label>
-                    <input type="text" name="TrackRequestId" class="form-control" />
+                    <input type="text" asp-for="requestTrackID" class="form-control" />
                 </div>
 
                 <div class="col-md-2 mb-2 d-flex align-items-end">
-                    <button type="submit" name="ActionType" value="TrackStatus" class="btn btn-secondary w-100">Track</button>
+                    <button type="submit" name="ActionType" asp-page-handler="TrackRequest" value="TrackStatus" class="btn btn-secondary w-100">Track</button>
                 </div>
             </div>
         </form>
@@ -162,13 +187,18 @@
                 <tr>
                     <th>Request ID</th>
                     <th>Inmate Name</th>
-                    <th>Type</th>
                     <th>Details / Amount</th>
                     <th>Status</th>
                 </tr>
             </thead>
             <tbody>
-                <!-- PHASE 2: Populate matching package and fund records from Citizen Requests -->
+                        @if(Model.selectedPackageStatus != null)
+                {
+                    <td>@(Model.selectedPackageStatus.requestID)</td>
+                    <td>@(Model.selectedPackageStatus.inmateName)</td>
+                    <td>@(Model.selectedPackageStatus.details)</td>
+                    <td>@(Model.selectedPackageStatus.status)</td>
+                }
             </tbody>
         </table>
     </div>

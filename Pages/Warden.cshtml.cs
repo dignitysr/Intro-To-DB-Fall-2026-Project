@@ -97,7 +97,12 @@ namespace Checkpoint_19_Database.Pages
            dbController.RemoveGuard(SelectedGuardId);
         }
         public void OnPostUpdateStaffWage()
+
         {
+            if (new_Wage <= 0)
+            {
+                ModelState.AddModelError("new_Wage", "Wage must be greater than 0.");
+            }
             dbController.UpdateStaffWage(SelectedstaffId, new_Wage);
         }
     }

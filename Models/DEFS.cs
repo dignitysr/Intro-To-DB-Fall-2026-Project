@@ -40,5 +40,14 @@ namespace Checkpoint_19_Database.Models
             request.citizenSSN = Convert.ToInt32(citizenRequest["Citizen_SSN"]);
             return request;
         }
+        public static Cell ConvertCellRowToObject(DataRow cellRow)
+        {
+            Cell cell = new Cell();
+            cell.cellNumber = Convert.ToInt32(cellRow["Cell_Number"]);
+            cell.block = Convert.ToInt32(cellRow["Block"]);
+            cell.floor = Convert.ToInt32(cellRow["Floor"]);
+
+            return cell;
+        }
     }
 }

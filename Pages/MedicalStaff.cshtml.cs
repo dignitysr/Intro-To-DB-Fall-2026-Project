@@ -44,8 +44,6 @@ namespace Checkpoint_19_Database.Pages
         }
         public void OnPostRemoveAllergy(string allergy) {
             associatedInmate = dbController.GetInmate(associatedInmateID);
-            if(associatedInmate == null) {
-
             medicalLog.allergies.Remove(allergy);
         }
         public void OnPostRemoveSurgery(string surgery) {

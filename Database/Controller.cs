@@ -228,7 +228,7 @@ namespace Checkpoint_19_Database.Database
             if (guardResult.Rows.Count == 0) return null;
             return DEFS.ConvertGuardRowToObject(guardResult.Rows[0]);
         }
-        public bool UpdateStaffWage(string staffID, float newWage) // update wages useed in warder form
+        public bool UpdateStaffWage(int staffID, double newWage) // update wages useed in warder form
         {
             string query = "UPDATE Staff SET Wage = " + newWage + " WHERE ID = '" + staffID + "';";
             int result = dbMan.ExecuteNonQuery(query);

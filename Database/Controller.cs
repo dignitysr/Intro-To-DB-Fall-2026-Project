@@ -119,17 +119,15 @@ namespace Checkpoint_19_Database.Database
             return dbMan.ExecuteReader(query);
         }
 
-        public int UpdateRequestStatus(int requestID, string decision)
+        public int UpdateRequestStatus(int requestID, string decision)  // upadte status used in adminstartion
         {
             string query = "UPDATE CitizenRequests SET Status = '" + decision + "' WHERE Request_ID = " + requestID + ";";
             Console.WriteLine(requestID);
             return dbMan.ExecuteNonQuery(query);
         }
         
-            public bool InductInmate(int Inmate_ID, int SSID, string First_Name, string Middle_Initial, string Last_Name, string Crime, string Admission_Date, string Release_Date, int Cell)
-        {
-            
-                
+            public bool InductInmate(int Inmate_ID, int SSID, string First_Name, string Middle_Initial, string Last_Name, string Crime, string Admission_Date, string Release_Date, int Cell) // innsert intmare used in warder form
+        {    
                 string Query = "INSERT INTO Inmates (ID, SSID, First_name, Middle_name, Last_name, Admission_date, Release_date, Cell_Number) VALUES ('" + Inmate_ID + "', " + SSID + ", '" + First_Name + "', '" + Middle_Initial + "', '" + Last_Name + "', '" + Admission_Date + "', " + Release_Date + ", " + Cell + ");";
                 dbMan.ExecuteNonQuery(Query);
 
@@ -141,6 +139,16 @@ namespace Checkpoint_19_Database.Database
 
                 return true;
            
+        }
+        public DataTable Getallcells() //gets all cells
+        {
+            string query = "SELECT * FROM Cell;";
+            return dbMan.ExecuteReader(query);
+        }
+        public DataTable GetInmatedetails(string inmate_ID)
+        {
+            string query = "SELECT i.ID, i.SSID, CONCAT(i.First_name, ' ', i.Middle_name, ' ', i.Last_name) AS FullName, c.Crime_discription AS Crime, i.Admission_date, i.Release_date, i.Cell_Number FROM Inmates i LEFT JOIN Crime c ON i.ID = c.InmateID WHERE i.ID = '" + inmate_ID + "';";
+            return dbMan.ExecuteReader(query);
         }
     }
     }

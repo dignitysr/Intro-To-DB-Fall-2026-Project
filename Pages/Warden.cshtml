@@ -60,7 +60,7 @@
                         <option value="">-- Select Cell --</option>
                         @foreach (var cell in Model.cells)
                         {
-                            <option value="@cell.cellNumber">@(cell.cellNumber + " - Block " + cell.block + " (Floor " + cell.floor + ")")</option>
+                            <option value="@cell.cellNumber">@(Model.GetCellFormatted(cell.cellNumber))</option>
                         }
                     </select>
                 </div>
@@ -114,7 +114,7 @@
                             <td>@(Model.SelectedInmate.firstName + " " + Model.SelectedInmate.middleName + " " + Model.SelectedInmate.lastName)</td>
 							<td>@Model.SelectedInmate.admissionDate</td>
 							<td>@Model.SelectedInmate.releaseDate</td>
-							<td>@Model.SelectedInmate.cellNumber</td>
+							<td>@Model.GetCellFormatted(Model.SelectedInmate.cellNumber)</td>
 							<td>
 								<input type="hidden" name="DeleteInmateId" value="@Model.SelectedInmate.inmateID" />
 								<button type="submit" name="ActionType" value="RemoveInmate" asp-page-handler="RemoveInmate" class="btn btn-danger btn-sm">Remove</button>

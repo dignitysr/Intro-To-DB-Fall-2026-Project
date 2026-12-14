@@ -367,6 +367,66 @@ namespace Checkpoint_19_Database.Database
             string query = "UPDATE Accounts SET Access_level = '" + newAccessLevel + "' WHERE User_name = '" + username + "';";
             return dbMan.ExecuteNonQuery(query) > 0;
         }
+
+        // ================= MANAGERIAL LEVEL REPORTS =================
+        public int GetTotalInmatesCount()
+        {
+            return Convert.ToInt32(dbMan.ExecuteScalar("SELECT COUNT(*) FROM Inmates;"));
+        }
+
+        public int GetTotalStaffCount()
+        {
+            return Convert.ToInt32(dbMan.ExecuteScalar("SELECT COUNT(*) FROM Staff;"));
+        }
+
+        public int GetTotalIncidentsCount()
+        {
+            return Convert.ToInt32(dbMan.ExecuteScalar("SELECT COUNT(*) FROM Disciplinary_incednet;"));
+        }
+
+        public double GetAverageStaffWage()
+        {
+            return Convert.ToDouble(dbMan.ExecuteScalar("SELECT ISNULL(AVG(Wage), 0) FROM Staff;"));
+        }
+
+        // ================= DETAILED STATISTICAL REPORTS =================
+        public DataTable GetInmateBehaviorReport()
+        {
+            string query = "SELECT i.ID, i.First_name + ' ' + i.Last_name AS Inmate_Name, COUNT(c.Incident_ID) AS Incident_Count " +
+                           "FROM Inmates i " +
+                           "JOIN Caused_incident c ON i.ID = c.ID " +
+                           "GROUP BY i.ID, i.First_name, i.Last_name " +
+                           "ORDER BY Incident_Count DESC;";
+            return dbMan.ExecuteReader(query);
+        }
+
+        public DataTable GetCellOccupancyReport()
+        {
+            string query = "SELECT c.Block, COUNT(DISTINCT c.Cell_Number) AS Total_Cells, COUNT(i.ID) AS Inmate_Count " +
+                           "FROM Cell c " +
+                           "LEFT JOIN Inmates i ON c.Cell_Number = i.Cell_Number " +
+                           "GROUP BY c.Block " +
+                           "ORDER BY c.Block ASC;";
+            return dbMan.ExecuteReader(query);
+        }
+
+        public DataTable GetRequestStatusReport()
+        {
+            string query = "SELECT Status, COUNT(*) AS Total " +
+                           "FROM CitizenRequests " +
+                           "GROUP BY Status " +
+                           "ORDER BY Total DESC;";
+            return dbMan.ExecuteReader(query);
+        }
+
+        public DataTable GetBloodTypeReport()
+        {
+            string query = "SELECT Blood_Type, COUNT(*) AS Total " +
+                           "FROM MedicalLog " +
+                           "GROUP BY Blood_Type " +
+                           "ORDER BY Total DESC;";
+            return dbMan.ExecuteReader(query);
+        }
     }
     }
 

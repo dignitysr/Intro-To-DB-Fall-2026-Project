@@ -16,6 +16,15 @@ namespace Checkpoint_19_Database.Pages
         [BindProperty] public int Cell { get; set; }
         public List<CitizenRequest> citizenRequests = [];
         [BindProperty] public string StatusFilter { get; set; } = "All Requests";
+        public bool reportGenerated { get; set; } = false;
+        public int totalInmates { get; set; }
+        public int totalStaff { get; set; }
+        public int totalIncidents { get; set; }
+        public double avgStaffWage { get; set; }
+        public DataTable behaviorReport { get; set; } = new DataTable();
+        public DataTable cellReport { get; set; } = new DataTable();
+        public DataTable requestReport { get; set; } = new DataTable();
+        public DataTable bloodTypeReport { get; set; } = new DataTable();
         public IActionResult OnGet()
         {
             if (HttpContext.Session.GetInt32("accessLevel") != (int)DEFS.AccessLevel.ADMINISTRATION)
@@ -83,7 +92,19 @@ namespace Checkpoint_19_Database.Pages
         }
         public void OnPostGenerateReports()
         {
-            // Implementation for generating reports
+            reportGenerated = true;
+
+            // Managerial stats
+            totalInmates = dbController.GetTotalInmatesCount();
+            totalStaff = dbController.GetTotalStaffCount();
+            totalIncidents = dbController.GetTotalIncidentsCount();
+            avgStaffWage = dbController.GetAverageStaffWage();
+
+            // Detailed stats
+            behaviorReport = dbController.GetInmateBehaviorReport();
+            cellReport = dbController.GetCellOccupancyReport();
+            requestReport = dbController.GetRequestStatusReport();
+            bloodTypeReport = dbController.GetBloodTypeReport();
         }
     }
 }

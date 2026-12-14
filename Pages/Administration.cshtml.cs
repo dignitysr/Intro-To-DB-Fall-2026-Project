@@ -16,8 +16,14 @@ namespace Checkpoint_19_Database.Pages
         [BindProperty] public int Cell { get; set; }
         public List<CitizenRequest> citizenRequests = [];
         [BindProperty] public string StatusFilter { get; set; } = "All Requests";
-        public void OnGet()
+        public IActionResult OnGet()
         {
+            if (HttpContext.Session.GetInt32("accessLevel") != (int)DEFS.AccessLevel.ADMINISTRATION)
+            {
+                return RedirectToPage("/Index");
+            }
+
+            return Page();
         }
 
         public AdministrationcshtmlModel(IConfiguration _config)

@@ -26,8 +26,14 @@ namespace Checkpoint_19_Database.Pages
         public List<HeadcountLog> logs { get; set; } = [];
         public List<Guard> guards { get; set; } = [];
 
-        public void OnGet()
+        public IActionResult OnGet()
         {
+            if (HttpContext.Session.GetInt32("accessLevel") != (int)DEFS.AccessLevel.GUARD)
+            {
+                return RedirectToPage("/Index");
+            }
+
+            return Page();
         }
 
         public GuardsModel(IConfiguration _config)

@@ -23,6 +23,15 @@ namespace Checkpoint_19_Database.Pages
         public DBController dbController;
         public List<Inmate> inmates { get; set; } = [];
 
+        public IActionResult OnGet()
+        {
+            if (HttpContext.Session.GetInt32("accessLevel") != (int)DEFS.AccessLevel.MEDICAL_STAFF)
+            {
+                return RedirectToPage("/Index");
+            }
+
+            return Page();
+        }
         public MedicalStaffModel(IConfiguration _config) {
             dbController = new DBController(_config);
             DataTable inmatesList = dbController.GetAllInmates();

@@ -18,7 +18,7 @@ namespace Checkpoint_19_Database.Pages
         public LogInModel(IConfiguration _config) {
             controller = new DBController(_config);
         }
-        public void OnPost()
+        public IActionResult OnPost()
         {
             DEFS.AccessLevel accessLevel = controller.LogIn(username, password);
             if (accessLevel == DEFS.AccessLevel.NONE) statusString = "No account exists matching these parameters.";
@@ -27,6 +27,22 @@ namespace Checkpoint_19_Database.Pages
                 HttpContext.Session.SetInt32("accessLevel", (int)accessLevel);
                 statusString = "Log In successful!";
             }
+
+            switch (HttpContext.Session.GetInt32("accessLevel"))
+            {
+                case (int)DEFS.AccessLevel.ADMINISTRATION:
+                    return RedirectToPage("/Administration");
+                case (int)DEFS.AccessLevel.WARDEN:
+                    return RedirectToPage("/Warden");
+                case (int)DEFS.AccessLevel.MEDICAL_STAFF:
+                    return RedirectToPage("/MedicalStaff");
+                case (int)DEFS.AccessLevel.GUARD:
+                    return RedirectToPage("/Guards");
+                case (int)DEFS.AccessLevel.CITIZEN:
+                    return RedirectToPage("/Citizens");
+            }
+
+            return RedirectToPage("/LogIn");
         }
     }
 }

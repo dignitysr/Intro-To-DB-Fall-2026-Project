@@ -36,8 +36,14 @@ namespace Checkpoint_19_Database.Pages
                 inmates.Add(inmate);
             }
         }
-        public void OnGet()
+        public IActionResult OnGet()
         {
+            if (HttpContext.Session.GetInt32("accessLevel") != (int)DEFS.AccessLevel.CITIZEN)
+            {
+                return RedirectToPage("/Index");
+            }
+
+            return Page();
         }
 
         public void OnPostSearchInmate()

@@ -41,8 +41,14 @@ namespace Checkpoint_19_Database.Pages
         public List<Staff> staffs { get; set; } = [];
         public Staff Selectedstaff;
         [BindProperty] public int SelectedstaffId { get; set; }
-        public void OnGet()
+        public IActionResult OnGet()
         {
+            if (HttpContext.Session.GetInt32("accessLevel") != (int)DEFS.AccessLevel.WARDEN)
+            {
+                return RedirectToPage("/Index");
+            }
+
+            return Page();
         }
         public WardenModel(IConfiguration _config)
         {

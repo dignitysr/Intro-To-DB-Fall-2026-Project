@@ -24,6 +24,7 @@ namespace Checkpoint_19_Database.Pages
         [BindProperty] public string deliveryType { get; set; }
         [BindProperty] public string packageContent { get; set; }
         [BindProperty] public int requestTrackID { get; set; }
+        [BindProperty] public int latestRequestID { get; set; } = 0;
         public Inmate SelectedInmate { get; set; }
         public PackageStatus selectedPackageStatus { get; set; }
         public CitizensModel(IConfiguration _config)
@@ -70,22 +71,26 @@ namespace Checkpoint_19_Database.Pages
                 ErrorMessage = "Enter a valid citizenSSN";
                 return;
             }
-            if (string.IsNullOrWhiteSpace(citizenFirstName) || !citizenFirstName.All(char.IsLetter))
-            {
-                ErrorMessage = "First name must contain letters only.";
-                return;
-            }
 
-            if (!string.IsNullOrEmpty(citizenMiddleName) && !citizenMiddleName.All(char.IsLetter))
+            if (!dbController.CitizenExists(citizenSSN))
             {
-                ErrorMessage = "Middle name must contain letters only.";
-                return;
-            }
+                if (string.IsNullOrWhiteSpace(citizenFirstName) || !citizenFirstName.All(char.IsLetter))
+                {
+                    ErrorMessage = "First name must contain letters only.";
+                    return;
+                }
 
-            if (string.IsNullOrWhiteSpace(citizenLastName) || !citizenLastName.All(char.IsLetter))
-            {
-                ErrorMessage = "Last name must contain letters only.";
-                return;
+                if (!string.IsNullOrEmpty(citizenMiddleName) && !citizenMiddleName.All(char.IsLetter))
+                {
+                    ErrorMessage = "Middle name must contain letters only.";
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(citizenLastName) || !citizenLastName.All(char.IsLetter))
+                {
+                    ErrorMessage = "Last name must contain letters only.";
+                    return;
+                }
             }
 
             if(!dbController.InsertRequest(citizenSSN, citizenFirstName, citizenMiddleName, citizenLastName, selectedInmateVisit, visitDate, visitDetails))
@@ -93,6 +98,8 @@ namespace Checkpoint_19_Database.Pages
                 ErrorMessage = "Couldn't Insert request";
                 return;
             }
+
+            latestRequestID = dbController.GetMostRecentRequest();
         }
 
         public void OnPostSendPackage()
@@ -102,16 +109,39 @@ namespace Checkpoint_19_Database.Pages
                 ErrorMessage = "Enter a valid citizenSSN";
                 return;
             }
-            if (deliveryType != "Funds" || deliveryType != "Package")
+
+            if (!dbController.CitizenExists(citizenSSN))
+            {
+                if (string.IsNullOrWhiteSpace(citizenFirstName) || !citizenFirstName.All(char.IsLetter))
+                {
+                    ErrorMessage = "First name must contain letters only.";
+                    return;
+                }
+
+                if (!string.IsNullOrEmpty(citizenMiddleName) && !citizenMiddleName.All(char.IsLetter))
+                {
+                    ErrorMessage = "Middle name must contain letters only.";
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(citizenLastName) || !citizenLastName.All(char.IsLetter))
+                {
+                    ErrorMessage = "Last name must contain letters only.";
+                    return;
+                }
+            }
+            if (deliveryType != "Funds" && deliveryType != "Package")
             {
                 ErrorMessage = "Enter a valid delivery type";
                 return;
             }
-            if(!dbController.InsertPackageRequest(citizenSSN, selectedInmatePackage, deliveryType, packageContent))
+            if(!dbController.InsertPackageRequest(citizenSSN, citizenFirstName, citizenMiddleName, citizenLastName, selectedInmatePackage, deliveryType, packageContent))
             {
                 ErrorMessage = "Couldn't Insert package request";
                 return;
             }
+
+            latestRequestID = dbController.GetMostRecentRequest();
         }
 
         public void OnPostTrackRequest()

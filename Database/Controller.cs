@@ -286,12 +286,15 @@ namespace Checkpoint_19_Database.Database
             string query = "SELECT DISTINCT Status FROM CitizenRequests;";
             return dbMan.ExecuteReader(query);
         }
-        public bool InsertPackageRequest(int Citizen_SSN, string Inmate_ID, string Delivery_Type, string Package_Contents) // insert package or funds request
+        public bool InsertPackageRequest(int Citizen_SSN, string First_Name, string Middle_Initial, string Last_Name, string Inmate_ID, string Delivery_Type, string Package_Contents) // insert package or funds request
         {
+            string citizenQuery = "INSERT INTO Citizen (SSN, First_name, Middle_name, Last_name) VALUES (" + Citizen_SSN + ", '" + First_Name + "', '" + Middle_Initial + "', '" + Last_Name + "');";
+            dbMan.ExecuteNonQuery(citizenQuery);
             string requestDetails = "Delivery Type: " + Delivery_Type + " | Package/Funds: " + Package_Contents + " | For Inmate: " + Inmate_ID;
             string query = "INSERT INTO CitizenRequests (Status, Request_detials, Citizen_SSN) VALUES ('Pending', '" + requestDetails + "', " + Citizen_SSN + ");";
             int result = dbMan.ExecuteNonQuery(query);
-
+            string addquery = "INSERT INTO Request_to (Request_ID, ID) VALUES (IDENT_CURRENT('CitizenRequests'), '" + Inmate_ID + "');";
+            dbMan.ExecuteNonQuery(addquery);
             if (result == 0)
             {
                 return false;
@@ -304,6 +307,11 @@ namespace Checkpoint_19_Database.Database
             DataTable result = dbMan.ExecuteReader(query);
             if (result == null || result.Rows.Count == 0) return null;
             return DEFS.ConvertPackageStatusRowToObject(result.Rows[0]);
+        }
+        public bool CitizenExists(int citizenSSN)
+        {
+            string query = "SELECT COUNT(*) FROM Citizen WHERE SSN = " + citizenSSN + ";";
+            return Convert.ToInt32(dbMan.ExecuteScalar(query)) > 0;
         }
         public CitizenRequest packagetrack(int citizenSSN, int requestID)
         {
@@ -367,6 +375,15 @@ namespace Checkpoint_19_Database.Database
             string query = "UPDATE Accounts SET Access_level = '" + newAccessLevel + "' WHERE User_name = '" + username + "';";
             return dbMan.ExecuteNonQuery(query) > 0;
         }
+
+        public int GetMostRecentRequest()
+        {
+            string query = "SELECT CAST(IDENT_CURRENT('CitizenRequests') AS INT);";
+            object result = dbMan.ExecuteScalar(query);
+
+            return (result == null || result == DBNull.Value) ? 0 : Convert.ToInt32(result);
+        }
+
 
         // ================= MANAGERIAL LEVEL REPORTS =================
         public int GetTotalInmatesCount()

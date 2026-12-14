@@ -243,7 +243,7 @@ namespace Checkpoint_19_Database.Pages
 
         public void OnPostUpdateAccess()
         {
-            dbController.UpdateAccessLevel(accountName, accountAccess);
+            if (!dbController.UpdateAccessLevel(accountName, accountAccess)) ErrorMessage = "Invalid account name entered!";
         }
 
         public string GetCellFormatted(int cellID)

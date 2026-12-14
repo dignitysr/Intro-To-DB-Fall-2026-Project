@@ -11,6 +11,18 @@ namespace Checkpoint_19_Database.Pages
         public DBController dbController;
         public List<Inmate> inmates { get; set; } = [];
         [BindProperty] public string SelectedInmateId { get; set; }
+        [BindProperty] public string SelectedInmateIDIncident { get; set; }
+        [BindProperty] public string IncidentID { get; set; }
+        [BindProperty] public string IncidentDate { get; set; }
+        [BindProperty] public string IncidentDescription { get; set; }
+        [BindProperty] public string GuardIDHC { get; set; }
+        [BindProperty] public string DateHC { get; set; }
+        [BindProperty] public int CountHC { get; set; }
+        public Inmate SelectedInmate { get; set; }
+        public List<string> crimes { get; set; } = [];
+        public List<DisciplinaryIncident> incidents { get; set; } = [];
+        public List<HeadcountLog> logs { get; set; } = [];
+        public List<Guard> guards { get; set; } = [];
 
         public void OnGet()
         {
@@ -25,10 +37,49 @@ namespace Checkpoint_19_Database.Pages
                 Inmate inmate = DEFS.ConvertInmateRowToObject(inmateRow);
                 inmates.Add(inmate);
             }
+            DataTable guardList = dbController.GetallGuards();
+            foreach (DataRow guardRow in guardList.Rows)
+            {
+                Guard guard = DEFS.ConvertGuardRowToObject(guardRow);
+                guards.Add(guard);
+            }
+            DataTable logsList = dbController.GetHeadcountLogs();
+            foreach (DataRow logRow in logsList.Rows)
+            {
+                HeadcountLog log = DEFS.ConvertHeadcountLogRowToObject(logRow);
+                logs.Add(log);
+            }
         }
-        public void ViewInmateAndDispIncd()
-        { 
 
+        public string GetCellFormatted(int cellID)
+        {
+            Cell cell = dbController.GetCell(SelectedInmate.cellNumber);
+            if (cell == null) return "N/A";
+            return DEFS.GetFormattedCellString(cell);
+        }
+        public void OnPostViewInmate()
+        {
+            SelectedInmate = dbController.GetInmate(SelectedInmateId);
+            DataTable crimesTable = dbController.GetCrime(SelectedInmateId);
+            foreach (DataRow crime in crimesTable.Rows)
+            {
+                crimes.Add(Convert.ToString(crime["Crime_discription"]));
+            }
+            DataTable incidentsTable = dbController.GetDisciplinaryIncidents(SelectedInmateId);
+            foreach (DataRow incident in incidentsTable.Rows)
+            {
+                incidents.Add(DEFS.ConvertDisciplinaryIncidenRowToObject(incident));
+            }
+        }
+
+        public void OnPostRecordIncident()
+        {
+            dbController.RecordDisciplinaryIncident(IncidentID, SelectedInmateIDIncident, IncidentDescription, IncidentDate);
+        }
+
+        public void OnPostAddHeadcount()
+        {
+            dbController.AddHeadcountLog(GuardIDHC, CountHC, DateHC);
         }
     }
 }

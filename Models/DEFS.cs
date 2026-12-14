@@ -90,7 +90,7 @@ namespace Checkpoint_19_Database.Models
         {
             DisciplinaryIncident disciplinaryIncident = new DisciplinaryIncident();
             disciplinaryIncident.incidentId = Convert.ToInt32(cellRow["Incident_ID"]);
-            disciplinaryIncident.incidentDescription = Convert.ToString(cellRow["incident_description"]);
+            disciplinaryIncident.incidentDescription = Convert.ToString(cellRow["incident_discription"]);
             disciplinaryIncident.date = Convert.ToString(cellRow["Date"]);
             return disciplinaryIncident;
 
@@ -112,6 +112,15 @@ namespace Checkpoint_19_Database.Models
             packageStatus.status = Convert.ToString(cellRow["Status"]);
             return packageStatus;
 
+        }
+
+        public static HeadcountLog ConvertHeadcountLogRowToObject(DataRow cellRow) {
+            HeadcountLog log = new HeadcountLog();
+            log.guardID = Convert.ToInt32(cellRow["ID"]);
+            log.guardName = Convert.ToString(cellRow["First_name"]) + " " + Convert.ToString(cellRow["Middle_name"]) + " " + Convert.ToString(cellRow["Last_name"]);
+            log.count = Convert.ToInt32(cellRow["count"]);
+            log.date = Convert.ToString(cellRow["Date"]);
+            return log;
         }
 
     }

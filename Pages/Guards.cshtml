@@ -13,7 +13,7 @@
         <h3 class="mb-2">1. Inmate Information & Disciplinary History</h3>
         <p class="text-muted">Select an inmate from the combo box to view their profile, criminal record, and past disciplinary incidents.</p>
 
-        <form method="get" class="mb-4">
+        <form method="post" class="mb-4">
             <div class="row justify-content-center w-100 mx-0">
                 <div class="col-md-4 mb-3 text-start">
                     <label class="form-label fw-bold">Select Inmate:</label>
@@ -27,7 +27,7 @@
                 </div>
 
                 <div class="col-md-2 mb-2 d-flex align-items-end">
-                    <button asp-page-handler="ViewInmateAndDispIncd" class="btn btn-primary w-100">Show</button>
+                    <button asp-page-handler="ViewInmate" class="btn btn-primary w-100">Show</button>
                 </div>
             </div>
         </form>
@@ -47,7 +47,25 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- PHASE 2: Populate selected inmate row from Inmates and Cell -->
+                @if (Model.SelectedInmate != null)
+                {
+                    <td>@(Model.SelectedInmate.inmateID)</td>
+                    <td>@(Model.SelectedInmate.SSID)</td>
+                    <td>@(Model.SelectedInmate.firstName + " " + Model.SelectedInmate.middleName + " " + Model.SelectedInmate.lastName)</td>
+                    <td>
+                        <ul>
+                            @foreach (string crime in Model.crimes)
+                            {
+                                <li>
+                                    <span>@crime</span>
+                                </li>
+                            }
+                        </ul>
+                    </td>
+                    <td>@(Model.SelectedInmate.admissionDate)</td>
+                    <td>@(Model.SelectedInmate.releaseDate)</td>
+                    <td>@(Model.GetCellFormatted(Model.SelectedInmate.cellNumber))</td>
+                }
             </tbody>
         </table>
 
@@ -62,7 +80,14 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- PHASE 2: Populate matching rows from Disciplinary Incident for SelectedInmateId -->
+                @foreach (DisciplinaryIncident incident in Model.incidents)
+                {
+                    <tr>
+                        <td>@(incident.incidentId)</td>
+                        <td>@(incident.incidentDescription)</td>
+                        <td>@(incident.date)</td>
+                    </tr>
+                }
             </tbody>
         </table>
     </div>
@@ -76,29 +101,32 @@
             <div class="row">
                 <div class="col-md-3 mb-3">
                     <label class="form-label fw-bold">Incident ID:</label>
-                    <input type="text" name="IncidentId" class="form-control" required />
+                    <input type="text" asp-for="IncidentID" class="form-control" required />
                 </div>
 
                 <div class="col-md-5 mb-3">
                     <label class="form-label fw-bold">Select Inmate (ID - Name):</label>
-                    <select name="InmateId" class="form-select" required>
+                    <select asp-for="SelectedInmateIDIncident" class="form-select" required>
                         <option value="">-- Select Inmate --</option>
-                        <!-- PHASE 2: Populate from Inmates table -->
+                        @foreach (Inmate inmate in Model.inmates)
+                        {
+                            <option value="@(inmate.inmateID)">@(inmate.firstName + " " + inmate.middleName + " " + inmate.lastName)</option>
+                        }
                     </select>
                 </div>
 
                 <div class="col-md-4 mb-3">
                     <label class="form-label fw-bold">Incident Date (Day / Month / Year):</label>
-                    <input type="date" name="IncidentDate" class="form-control" required />
+                    <input type="date" asp-for="IncidentDate" class="form-control" required />
                 </div>
 
                 <div class="col-md-12 mb-3">
                     <label class="form-label fw-bold">Incident Description:</label>
-                    <input type="text" name="IncidentDescription" class="form-control" required />
+                    <input type="text" asp-for="IncidentDescription" class="form-control" required />
                 </div>
             </div>
 
-            <button type="submit" name="ActionType" value="RecordIncident" class="btn btn-danger">Record Incident</button>
+            <button type="submit" name="ActionType" asp-page-handler="RecordIncident" value="RecordIncident" class="btn btn-danger">Record Incident</button>
         </form>
     </div>
 
@@ -111,24 +139,27 @@
             <div class="row">
                 <div class="col-md-4 mb-3">
                     <label class="form-label fw-bold">Guard (Staff ID - Name):</label>
-                    <select name="GuardId" class="form-select" required>
+                    <select asp-for="GuardIDHC" class="form-select" required>
                         <option value="">-- Select Guard --</option>
-                        <!-- PHASE 2: Populate from Guard and Staff tables -->
+                        @foreach (Guard guard in Model.guards)
+                        {
+                            <option value="@(guard.id)">@(guard.firstName + " " + guard.middleName + " " + guard.lastName)</option>
+                        }
                     </select>
                 </div>
 
                 <div class="col-md-4 mb-3">
                     <label class="form-label fw-bold">Date (Day / Month / Year):</label>
-                    <input type="date" name="HeadcountDate" class="form-control" required />
+                    <input type="date" asp-for="DateHC" class="form-control" required />
                 </div>
 
                 <div class="col-md-4 mb-3">
                     <label class="form-label fw-bold">Inmate Count:</label>
-                    <input type="number" name="Count" min="0" class="form-control" required />
+                    <input type="number" asp-for="CountHC" min="0" class="form-control" required />
                 </div>
             </div>
 
-            <button type="submit" name="ActionType" value="SubmitHeadcount" class="btn btn-success">Verify & Save Headcount</button>
+            <button type="submit" name="ActionType" asp-page-handler="AddHeadcount" value="SubmitHeadcount" class="btn btn-success">Verify & Save Headcount</button>
         </form>
 
         <table class="table table-bordered table-striped">
@@ -141,7 +172,22 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- PHASE 2: Populate from Headcount Log joined with Guard and Staff -->
+                @for(int i = 0; i < 10; i++)
+                {
+                    if(Model.logs.Count < i)
+                    {
+                        break;
+                    }
+                    Console.WriteLine(Model.logs.Count);
+                    HeadcountLog log = Model.logs[i];
+
+                    <tr>
+                        <td>@log.guardID</td>
+                        <td>@log.guardName</td>
+                        <td>@log.date</td>
+                        <td>@log.count</td>
+                    </tr>
+                }
             </tbody>
         </table>
     </div>

@@ -18,6 +18,11 @@ namespace Checkpoint_19_Database.Pages
         public LogInModel(IConfiguration _config) {
             controller = new DBController(_config);
         }
+        public IActionResult OnGetLogout()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToPage("/Login");
+        }
         public IActionResult OnPost()
         {
             DEFS.AccessLevel accessLevel = controller.LogIn(username, password);

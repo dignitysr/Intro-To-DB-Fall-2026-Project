@@ -296,9 +296,9 @@ namespace Checkpoint_19_Database.Database
             if (cellResult == null || cellResult.Rows.Count == 0) return null;
             return DEFS.ConvertCellRowToObject(cellResult.Rows[0]);
         }
-        public bool RecordDisciplinaryIncident(string incidentID, string inmateID, string incidentDescription, string incidentDate) // record disciplinary incident
+        public bool RecordDisciplinaryIncident(int incidentID, string inmateID, string incidentDescription, string incidentDate) // record disciplinary incident
         {
-            string incidentQuery = "INSERT INTO Disciplinary_incednet (Incident_ID, incident_discription, Date) VALUES ('" + incidentID + "', '" + incidentDescription + "', '" + incidentDate + "');";
+            string incidentQuery = "INSERT INTO Disciplinary_incednet (Incident_ID, incident_discription, Date) VALUES (" + incidentID + ", '" + incidentDescription + "', '" + incidentDate + "');";
             int result = dbMan.ExecuteNonQuery(incidentQuery);
 
             if (result == 0)
@@ -306,7 +306,7 @@ namespace Checkpoint_19_Database.Database
                 return false;
             }
 
-            string linkQuery = "INSERT INTO Caused_incident (ID, Incident_ID) VALUES ('" + inmateID + "', '" + incidentID + "');";
+            string linkQuery = "INSERT INTO Caused_incident (ID, Incident_ID) VALUES ('" + inmateID + "', " + incidentID + ");";
             dbMan.ExecuteNonQuery(linkQuery);
 
             return true;

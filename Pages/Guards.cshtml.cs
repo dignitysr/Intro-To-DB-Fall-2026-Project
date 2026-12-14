@@ -7,12 +7,14 @@ using System.Data;
 namespace Checkpoint_19_Database.Pages
 {
     public class GuardsModel : PageModel
-    {
+    {   
+        
         public DBController dbController;
         public List<Inmate> inmates { get; set; } = [];
+        [BindProperty]public string ErrorMessage {  get; set; }
         [BindProperty] public string SelectedInmateId { get; set; }
         [BindProperty] public string SelectedInmateIDIncident { get; set; }
-        [BindProperty] public string IncidentID { get; set; }
+        [BindProperty] public int IncidentID { get; set; }
         [BindProperty] public string IncidentDate { get; set; }
         [BindProperty] public string IncidentDescription { get; set; }
         [BindProperty] public string GuardIDHC { get; set; }
@@ -60,6 +62,11 @@ namespace Checkpoint_19_Database.Pages
         public void OnPostViewInmate()
         {
             SelectedInmate = dbController.GetInmate(SelectedInmateId);
+            if(SelectedInmate == null) 
+            {
+                ErrorMessage = "No inmate Found";
+                return;
+            }
             DataTable crimesTable = dbController.GetCrime(SelectedInmateId);
             foreach (DataRow crime in crimesTable.Rows)
             {
@@ -74,11 +81,25 @@ namespace Checkpoint_19_Database.Pages
 
         public void OnPostRecordIncident()
         {
-            dbController.RecordDisciplinaryIncident(IncidentID, SelectedInmateIDIncident, IncidentDescription, IncidentDate);
+            if (IncidentID <= 0)
+            {
+                ErrorMessage = "Enter valid Incident ID";
+                return;
+            }
+            if(!dbController.RecordDisciplinaryIncident(IncidentID, SelectedInmateIDIncident, IncidentDescription, IncidentDate))
+            {
+                ErrorMessage = "Failed to record Disciplinary Incident";
+                return;
+            }
         }
 
         public void OnPostAddHeadcount()
         {
+            if (CountHC < 0)
+            {
+                ErrorMessage = "Enter valid HeadCount";
+                return;
+            }
             dbController.AddHeadcountLog(GuardIDHC, CountHC, DateHC);
         }
     }

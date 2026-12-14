@@ -33,11 +33,41 @@
                         </li>
                         @if (!string.IsNullOrEmpty(Context.Session.GetString("username")))
                         {
+                            switch ((DEFS.AccessLevel?)Context.Session.GetInt32("accessLevel"))
+                            {
+                                case DEFS.AccessLevel.CITIZEN:
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-area="" asp-page="/Citizens">Citizen Page</a>
+                                    </li>
+                                    break;
+                                case DEFS.AccessLevel.GUARD:
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-area="" asp-page="/Guards">Guard Page</a>
+                                    </li>
+                                    break;
+                                case DEFS.AccessLevel.MEDICAL_STAFF:
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-area="" asp-page="/MedicalStaff">Medical Staff Page</a>
+                                    </li>
+                                    break;
+                                case DEFS.AccessLevel.ADMINISTRATION:
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-area="" asp-page="/Administration">Administration Page</a>
+                                    </li>
+                                    break;
+                                case DEFS.AccessLevel.WARDEN:
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-area="" asp-page="/Warden">Warden Page</a>
+                                    </li>
+                                    break;
+                            }
+
                             <ul class="navbar-nav ms-auto">
                                 <li class="nav-item">
                                     <a class="btn btn-outline-danger btn-sm" asp-page="/Login" asp-page-handler="Logout">Sign Out</a>
                                 </li>
                             </ul>
+
                         }
                     </ul>
                 </div>

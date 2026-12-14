@@ -43,6 +43,19 @@ namespace Checkpoint_19_Database.Database
             return dbMan.ExecuteNonQuery(query) > 0;
         }
 
+        public bool ChangePassword(string username, string oldPassword, string newPassword)
+        {
+            string query = "SELECT Password FROM Accounts WHERE User_name = '" + username + "';";
+            string password = Convert.ToString(dbMan.ExecuteScalar(query));
+            if (password == oldPassword)
+            {
+                query = "UPDATE Accounts SET Password = '" + newPassword + "' WHERE User_name = '" + username + "';";
+                dbMan.ExecuteNonQuery(query);
+                return true;
+            }
+            return false;
+        }
+
         public DataTable GetAllInmates() {
             string query = "SELECT * FROM Inmates";
             return dbMan.ExecuteReader(query);

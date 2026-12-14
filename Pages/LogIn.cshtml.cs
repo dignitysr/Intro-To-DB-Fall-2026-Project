@@ -25,6 +25,7 @@ namespace Checkpoint_19_Database.Pages
             else
             {
                 HttpContext.Session.SetInt32("accessLevel", (int)accessLevel);
+                HttpContext.Session.SetString("username", username);
                 statusString = "Log In successful!";
             }
 

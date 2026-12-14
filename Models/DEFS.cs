@@ -1,4 +1,5 @@
-﻿using System.Data;
+﻿using Checkpoint_19_Database.Database;
+using System.Data;
 
 namespace Checkpoint_19_Database.Models
 {

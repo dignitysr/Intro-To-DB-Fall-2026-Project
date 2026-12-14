@@ -61,7 +61,7 @@ namespace Checkpoint_19_Database.Pages
 
         public string GetCellFormatted(int cellID)
         {
-            Cell cell = dbController.GetCell(SelectedInmate.cellNumber);
+            Cell cell = dbController.GetCell(cellID);
             if (cell == null) return "N/A";
             return DEFS.GetFormattedCellString(cell);
         }

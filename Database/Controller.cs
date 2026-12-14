@@ -37,6 +37,12 @@ namespace Checkpoint_19_Database.Database
 
         }
 
+        public bool SignUp(string username, string password)
+        {
+            string query = "INSERT INTO Accounts VALUES ('" + username + "', '" + password + "', 'Citizen');";
+            return dbMan.ExecuteNonQuery(query) > 0;
+        }
+
         public DataTable GetAllInmates() {
             string query = "SELECT * FROM Inmates";
             return dbMan.ExecuteReader(query);
@@ -323,6 +329,11 @@ namespace Checkpoint_19_Database.Database
             return dbMan.ExecuteReader(query);
         }
 
+        public bool UpdateAccessLevel(string username, string newAccessLevel)
+        {
+            string query = "UPDATE Accounts SET Access_level = '" + newAccessLevel + "' WHERE User_name = '" + username + "';";
+            return dbMan.ExecuteNonQuery(query) > 0;
+        }
     }
     }
 

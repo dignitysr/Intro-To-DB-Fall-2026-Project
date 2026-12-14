@@ -41,6 +41,8 @@ namespace Checkpoint_19_Database.Pages
         public List<Staff> staffs { get; set; } = [];
         public Staff Selectedstaff;
         [BindProperty] public int SelectedstaffId { get; set; }
+        [BindProperty] public string accountName { get; set; }
+        [BindProperty] public string accountAccess { get; set; }
         public IActionResult OnGet()
         {
             if (HttpContext.Session.GetInt32("accessLevel") != (int)DEFS.AccessLevel.WARDEN)
@@ -237,6 +239,18 @@ namespace Checkpoint_19_Database.Pages
                 ErrorMessage = "updating staff wage failed";
                 return;
             }
+        }
+
+        public void OnPostUpdateAccess()
+        {
+            dbController.UpdateAccessLevel(accountName, accountAccess);
+        }
+
+        public string GetCellFormatted(int cellID)
+        {
+            Cell cell = dbController.GetCell(cellID);
+            if (cell == null) return "N/A";
+            return DEFS.GetFormattedCellString(cell);
         }
     }
 }

@@ -8,6 +8,7 @@ namespace Checkpoint_19_Database.Pages
 {
     public class CitizensModel : PageModel
     {
+        [BindProperty] public string ErrorMessage {  get; set; }
         public List<Inmate> inmates { get; set; } = [];
         public List<string> crimes { get; set; } = [];
         public DBController dbController;
@@ -58,17 +59,71 @@ namespace Checkpoint_19_Database.Pages
 
         public void OnPostAddVisit()
         {
-            dbController.InsertRequest(citizenSSN, citizenFirstName, citizenMiddleName, citizenLastName, selectedInmateVisit, visitDate, visitDetails);
+            if (citizenSSN <= 0)
+            {
+                ErrorMessage = "Enter a valid citizenSSN";
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(citizenFirstName) || !citizenFirstName.All(char.IsLetter))
+            {
+                ErrorMessage = "First name must contain letters only.";
+                return;
+            }
+
+            if (!string.IsNullOrEmpty(citizenMiddleName) && !citizenMiddleName.All(char.IsLetter))
+            {
+                ErrorMessage = "Middle name must contain letters only.";
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(citizenLastName) || !citizenLastName.All(char.IsLetter))
+            {
+                ErrorMessage = "Last name must contain letters only.";
+                return;
+            }
+
+            if(!dbController.InsertRequest(citizenSSN, citizenFirstName, citizenMiddleName, citizenLastName, selectedInmateVisit, visitDate, visitDetails))
+            {
+                ErrorMessage = "Couldn't Insert request";
+                return;
+            }
         }
 
         public void OnPostSendPackage()
         {
-            dbController.InsertPackageRequest(citizenSSN, selectedInmatePackage, deliveryType, packageContent);
+            if (citizenSSN <= 0)
+            {
+                ErrorMessage = "Enter a valid citizenSSN";
+                return;
+            }
+            if (deliveryType != "Funds" || deliveryType != "Package")
+            {
+                ErrorMessage = "Enter a valid delivery type";
+                return;
+            }
+            if(!dbController.InsertPackageRequest(citizenSSN, selectedInmatePackage, deliveryType, packageContent))
+            {
+                ErrorMessage = "Couldn't Insert package request";
+                return;
+            }
         }
 
         public void OnPostTrackRequest()
         {
+            if (citizenSSN <= 0) {
+                ErrorMessage = "Enter a valid citizenSSN";
+                return;
+            }
+            if (requestTrackID <= 0) {
+                ErrorMessage = "enter a valid request Track ID";
+                return;
+            }
+
             selectedPackageStatus = dbController.TrackPackageStatus(citizenSSN, requestTrackID);
+            if (selectedPackageStatus == null) {
+                ErrorMessage = "no package with these parameters ";
+                return;
+                }
         }
     }
 }

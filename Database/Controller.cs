@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Collections.Specialized;
 using System.Data;
 using System.Security;
+using Microsoft.AspNetCore.Identity;
 
 namespace Checkpoint_19_Database.Database
 {
@@ -11,16 +12,30 @@ namespace Checkpoint_19_Database.Database
     {
 
         DBManager dbMan;
+        PasswordHasher<object> hasher = new PasswordHasher<object>();
 
         public DBController(IConfiguration config) {
             dbMan = new DBManager(config);
         }
 
-        public DEFS.AccessLevel LogIn(string username, string password) {
-            string query = "SELECT Access_level FROM Accounts WHERE User_name = '" + username + "' AND Password = '" + password + "';";
+        public DEFS.AccessLevel LogIn(string username, string password)
+        {
+            string user = username.Replace("'", "''");
+
+            string query = "SELECT Password FROM Accounts WHERE User_name = '" + user + "';";
+            string storedHash = Convert.ToString(dbMan.ExecuteScalar(query));
+            if (string.IsNullOrEmpty(storedHash))
+                return DEFS.AccessLevel.NONE;
+
+            var result = hasher.VerifyHashedPassword(null, storedHash, password);
+            if (result == PasswordVerificationResult.Failed)
+                return DEFS.AccessLevel.NONE;
+
+            query = "SELECT Access_level FROM Accounts WHERE User_name = '" + user + "';";
             string accessLevel = Convert.ToString(dbMan.ExecuteScalar(query));
 
-            switch (accessLevel) {
+            switch (accessLevel)
+            {
                 case "Citizen":
                     return DEFS.AccessLevel.CITIZEN;
                 case "Guard":
@@ -34,24 +49,29 @@ namespace Checkpoint_19_Database.Database
                 default:
                     return DEFS.AccessLevel.NONE;
             }
-
         }
 
         public bool SignUp(string username, string password)
         {
-            string query = "INSERT INTO Accounts VALUES ('" + username + "', '" + password + "', 'Citizen');";
+            string user = username.Replace("'", "''");
+            string query = "INSERT INTO Accounts VALUES ('" + user + "', '" + hasher.HashPassword(null, password) + "', 'Citizen');";
             return dbMan.ExecuteNonQuery(query) > 0;
         }
 
         public bool ChangePassword(string username, string oldPassword, string newPassword)
         {
-            string query = "SELECT Password FROM Accounts WHERE User_name = '" + username + "';";
-            string password = Convert.ToString(dbMan.ExecuteScalar(query));
-            if (password == oldPassword)
+            string user = username.Replace("'", "''");
+            string query = "SELECT Password FROM Accounts WHERE User_name = '" + user + "';";
+            string storedHash = Convert.ToString(dbMan.ExecuteScalar(query));
+            if (string.IsNullOrEmpty(storedHash))
+                return false;
+
+            var result = hasher.VerifyHashedPassword(null, storedHash, oldPassword);
+            if (result == PasswordVerificationResult.Success ||
+                result == PasswordVerificationResult.SuccessRehashNeeded)
             {
-                query = "UPDATE Accounts SET Password = '" + newPassword + "' WHERE User_name = '" + username + "';";
-                dbMan.ExecuteNonQuery(query);
-                return true;
+                query = "UPDATE Accounts SET Password = '" + hasher.HashPassword(null, newPassword) + "' WHERE User_name = '" + user + "';";
+                return dbMan.ExecuteNonQuery(query) > 0;
             }
             return false;
         }
